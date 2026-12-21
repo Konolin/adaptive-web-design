@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title id="presentation-title">Adaptive Web Design. Lecture 3</title>
+  
+  <!--<base target="_blank">--><base href="." target="_blank">
+  <meta name="author" content="Sanda-Maria AVRAM" id="presentation-author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adaptive Web Design, lecture 3: standards in practice. Semantic HTML, validators, accessibility, and how to check a page.">
+  <!-- theme: Shower "ribbon" (adjust the path to where the theme is published) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 3_files/styles.css">
+  <!-- ours: language colour, nudging, spacing -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 3_files/teaching.css">
+  <!-- code highlighting (highlight.js: html, css, js, bash ... are in the common build) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 3_files/vs.min.css">
+</head>
+
+<body class="shower list lang-en">
+
+  <header class="caption">
+    <h1 id="title">Adaptive Web Design. Lecture 3</h1>
+    <p id="author"><a href="http://www.cs.ubbcluj.ro/~sanda">Sanda-Maria AVRAM</a>, Ph.D.</p>
+  </header><section class="slide" id="1"><div class="to1top small">
+
+<h2>Overview</h2>
+<div class="to1bottom to6right">
+
+<ul>
+<li><strong>Standards in practice:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#3">three questions</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#4">semantic HTML</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#6">validators</a></li>
+<li><strong>Accessibility:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#8">why</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#9">WCAG</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#10">four principles</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#11">contrast</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#12">keyboard</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#13">more</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#14">ARIA</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#15">The law</a></strong></li>
+<li><strong>Check a page:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#17">toolbox</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#18">two tools</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#19">fix a page</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/#20">For your word page</a></strong></li>
+</ul>
+</div></div>
+</section><section class="slide" id="2"><h2 class="shout">Standards in practice</h2>
+</section><section class="slide" id="3"><h2>Three questions, three tools</h2>
+<div class="compact to1right">
+
+<table>
+<thead>
+<tr>
+<th align="left">Question</th>
+<th align="left">Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Is the code <strong>valid</strong>?</td>
+<td align="left">W3C validators</td>
+</tr>
+<tr>
+<td align="left">Is it <strong>accessible</strong>?</td>
+<td align="left">WAVE · keyboard only · zoom to 200 %</td>
+</tr>
+<tr>
+<td align="left">Is it <strong>fast and findable</strong>?</td>
+<td align="left">Lighthouse (Performance, SEO)</td>
+</tr>
+</tbody></table>
+</div>
+
+<p><span class="small">Automatic checks find some problems, not all</span></p>
+</section><section class="slide" id="4"><h2>Semantic HTML</h2>
+<div class="small">
+
+<table>
+<thead>
+<tr>
+<th align="left">Instead of</th>
+<th align="left">Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>&lt;div class="title"&gt;</code></td>
+<td align="left"><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code>, in order</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;div class="menu"&gt;</code></td>
+<td align="left"><code>&lt;nav&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>&lt;div onclick&gt;</code></td>
+<td align="left"><code>&lt;button&gt;</code> or <code>&lt;a href&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><code>&lt;div&gt;</code>s as page parts</td>
+<td align="left"><code>&lt;header&gt;</code> <code>&lt;main&gt;</code> <code>&lt;footer&gt;</code></td>
+</tr>
+<tr>
+<td align="left">bold text as a label</td>
+<td align="left"><code>&lt;label for&gt;</code></td>
+</tr>
+</tbody></table>
+</div>
+
+<p>Meaning first: browsers, screen readers and search engines all read it.</p>
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Glossary/Semantics" target="_blank">Semantics</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="5"><h2>A page with meaning</h2>
+<div class="small tight to4right">
+
+<pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Rhythm<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>What it means<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"metronome.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Metronome on a piano"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>© 2026<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+</code></pre>
+</div>
+
+<div class="small to4right">
+
+<p>Watch (2 min): landmarks and screen readers (2011; today <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code> do this)</p>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.youtube.com/watch?v=IhWMou12_Vk" target="_blank">How ARIA landmark roles help screen reader users</a> by GAIN Experience on Jun 29, 2011
+</span>
+</section><section class="slide" id="6"><h2>What the validators check</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>HTML</strong> (<a href="https://validator.w3.org/nu/">validator.w3.org/nu</a>): unclosed or wrongly nested tags, duplicate <code>id</code>s, missing <code>lang</code>, <code>title</code>, <code>alt</code>, <code>&lt;!DOCTYPE html&gt;</code></li>
+<li><strong>CSS</strong> (<a href="https://jigsaw.w3.org/css-validator/">jigsaw.w3.org/css-validator</a>): unknown properties, typos</li>
+<li>Valid ≠ good: a valid page can still be unusable</li>
+<li>Why bother: browsers <strong>silently repair</strong> errors, so the page you see may not be the page you wrote</li>
+<li>No doctype → <strong>quirks mode</strong> (old layout rules). Check: <code>document.compatMode</code></li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode" target="_blank">Quirks mode and standards mode</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="7"><h2 class="shout">Accessibility</h2>
+</section><section class="slide" id="8"><h2>Why accessibility?</h2>
+<div style="display:flex; align-items:center; gap:30px; padding-left:20px">
+
+<img src="./Adaptive Web Design. Lecture 3_files/usersNoMouseBlind.png" height="250" alt="Two people seen from behind in front of the same website. One has poor motor skills and cannot use a mouse; the other is legally blind. Both say nobody thought about them.">
+
+<div class="tight">
+
+<ul>
+<li>About <strong>1 in 6</strong> people lives with a <strong>significant</strong> disability (<abbr title="World Health Organization">WHO</abbr>, 2023)</li>
+<li>Also <strong>temporary</strong> (a broken arm) and <strong>situational</strong> (sun on the screen, a noisy train)</li>
+<li>Easier to use, to translate and to find for <strong>everyone</strong></li>
+<li>Not an extra layer: the same semantics, done properly</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" target="_blank">Disability (fact sheet)</a> by <a href="https://www.who.int/" target="_blank">World Health Organization</a> on 7 March 2023 · <a href="http://it-ebooks.info/book/378/" target="_blank">Head First Web Design</a> by Ethan Watrall and Jeff Siarto (image)
+</span>
+</section><section class="slide" id="9"><h2><abbr title="Web Content Accessibility Guidelines">WCAG</abbr></h2>
+<div class="compact to1right">
+
+<ul>
+<li>Web Content Accessibility Guidelines, from the <strong>W3C</strong></li>
+<li>Versions: 2.0 (2008) · 2.1 (2018) · <strong>2.2 (2023)</strong>, the current one</li>
+<li>Three <strong>levels</strong>: <strong>A</strong> minimum · <strong>AA</strong> the usual target (and in law) · <strong>AAA</strong> highest</li>
+<li>2.2 added, for example: focus not hidden, minimum target size, no memory tests at login</li>
+<li><strong>WCAG 3</strong> is still a draft: do not cite it as a standard</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/TR/WCAG22/" target="_blank">Web Content Accessibility Guidelines (WCAG) 2.2</a> · <a href="https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/" target="_blank">WCAG 3 Introduction</a> by W3C
+</span>
+</section><section class="slide" id="10"><h2><abbr title="Web Content Accessibility Guidelines">WCAG</abbr>: four principles (POUR)</h2>
+<div class="small">
+
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">The page must be</th>
+<th align="left">Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>P</strong></td>
+<td align="left"><strong>Perceivable</strong></td>
+<td align="left">text alternatives, enough contrast</td>
+</tr>
+<tr>
+<td align="left"><strong>O</strong></td>
+<td align="left"><strong>Operable</strong></td>
+<td align="left">everything works with a keyboard</td>
+</tr>
+<tr>
+<td align="left"><strong>U</strong></td>
+<td align="left"><strong>Understandable</strong></td>
+<td align="left">page language, clear labels and errors</td>
+</tr>
+<tr>
+<td align="left"><strong>R</strong></td>
+<td align="left"><strong>Robust</strong></td>
+<td align="left">valid markup, works with assistive tools</td>
+</tr>
+</tbody></table>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/" target="_blank">Accessibility principles</a> by W3C Web Accessibility Initiative (WAI)
+</span>
+</section><section class="slide" id="11"><h2>Contrast</h2>
+<div class="tight" style="display:flex; gap:30px; align-items:flex-start; padding-left:30px">
+
+<div style="flex:1">
+
+<ul>
+<li>WCAG <strong>AA</strong>: text <strong>4.5 : 1</strong>; large text (24 px, or 19 px bold) <strong>3 : 1</strong></li>
+<li>Never colour <strong>alone</strong> (red/green, "the blue link")</li>
+<li>Check: <a href="https://webaim.org/resources/contrastchecker/">WebAIM contrast checker</a>, browser dev tools</li>
+<li>Light grey on white is the most common failure</li>
+</ul>
+</div>
+
+<div style="flex:none; width:380px">
+
+<iframe width="380" height="214" src="./Adaptive Web Design. Lecture 3_files/Hui87z2Vx8o.html" title="Colors with Good Contrast (W3C WAI video)" allow="encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
+
+<div class="small">
+
+<p><a href="https://www.w3.org/WAI/perspective-videos/contrast/">Watch: Colors with Good Contrast</a> (1 min, captions on)</p>
+</div>
+
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank">Understanding 1.4.3: Contrast (Minimum)</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank">Understanding 1.4.1: Use of Color</a> by W3C WAI · <a href="https://www.w3.org/WAI/perspective-videos/contrast/" target="_blank">Colors with Good Contrast</a> (video) by W3C WAI
+</span>
+</section><section class="slide" id="12"><h2>Keyboard</h2>
+<div class="tight" style="display:flex; gap:30px; align-items:flex-start; padding-left:30px">
+
+<div style="flex:1">
+
+<ul>
+<li>Put the mouse away. Press <strong>Tab</strong>, <strong>Shift+Tab</strong>, <strong>Enter</strong>, <strong>Space</strong></li>
+<li>Can you reach everything, in a sensible order?</li>
+<li>Do you <strong>see</strong> where you are? (never <code>outline: none</code> without a replacement)</li>
+<li>A <strong>skip link</strong> ("Skip to content") jumps past the menu: saves many Tab presses</li>
+</ul>
+</div>
+
+<div style="flex:none; width:380px">
+
+<iframe width="380" height="214" src="./Adaptive Web Design. Lecture 3_files/93UgG72os8M.html" title="Keyboard Compatibility (W3C WAI video)" allow="encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
+
+<div class="small">
+
+<p><a href="https://www.w3.org/WAI/perspective-videos/keyboard/">Watch: Keyboard Compatibility</a> (47 s, captions on)</p>
+</div>
+
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" target="_blank">2.1.1 Keyboard</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" target="_blank">2.4.1 Bypass Blocks</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" target="_blank">2.4.7 Focus Visible</a> by W3C WAI · <a href="https://www.w3.org/WAI/perspective-videos/keyboard/" target="_blank">Keyboard Compatibility</a> (video) by W3C WAI · <a href="https://webaim.org/techniques/keyboard/" target="_blank">Keyboard Accessibility</a> by WebAIM
+</span>
+</section><section class="slide" id="13"><h2>More that matters</h2>
+<div class="compact small to1right">
+
+<ul>
+<li><code>&lt;html lang="en"&gt;</code> — screen readers choose the voice from it</li>
+<li><code>alt</code>: describe the <strong>purpose</strong>; decorative image → <code>alt=""</code></li>
+<li>Link text that makes sense alone: not "click here"</li>
+<li>Every form field has a <code>&lt;label&gt;</code></li>
+<li>Zoom to <strong>200 %</strong>: nothing lost, no sideways scrolling</li>
+<li>Respect <code>prefers-reduced-motion</code> (lecture 1)</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/tutorials/images/decision-tree/" target="_blank">Images decision tree</a> by W3C WAI
+</span>
+</section><section class="slide" id="14"><h2><abbr title="Accessible Rich Internet Applications">ARIA</abbr>: native HTML first</h2>
+<div class="compact to1right">
+
+<ul>
+<li><a href="https://www.w3.org/WAI/standards-guidelines/aria/">ARIA</a> adds <strong>names, roles and states</strong>, but <strong>no behaviour</strong></li>
+<li>Use the native element first: <code>&lt;button&gt;</code>, not <code>&lt;div role="button"&gt;</code><ul>
+<li><span class="small">HTML now covers much of what ARIA used to do: <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;button&gt;</code> and <code>&lt;dialog&gt;</code> have their roles built in</span></li>
+</ul>
+</li>
+<li>When HTML has no way, ARIA fills the gap: <code>aria-label</code> on an icon-only button</li>
+<li><strong>No ARIA is better than bad ARIA</strong></li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/standards-guidelines/aria/" target="_blank">WAI-ARIA Overview</a> · <a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/" target="_blank">Read Me First (ARIA Authoring Practices Guide)</a> by W3C WAI · <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA" target="_blank">ARIA</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="15"><h2>And the law</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Public bodies</strong> (including universities): their sites and apps must meet EN 301 549 (≈ WCAG AA) and publish an accessibility statement</li>
+<li><strong>European Accessibility Act</strong> (since June 2025): listed services such as online shops, banking, transport tickets</li>
+<li>A personal or course page is not covered. Doing it right is still the point</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj" target="_blank">Directive (EU) 2016/2102</a> · <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank">Directive (EU) 2019/882, European Accessibility Act</a> on EUR-Lex
+</span>
+</section><section class="slide" id="16"><h2 class="shout">Check a page</h2>
+</section><section class="slide" id="17"><h2>The toolbox</h2>
+<div class="compact small to1right">
+
+<ul>
+<li><strong>Validate:</strong> <a href="https://validator.w3.org/nu/">HTML</a> · <a href="https://jigsaw.w3.org/css-validator/">CSS</a></li>
+<li><strong>Accessibility:</strong> <a href="https://wave.webaim.org/">WAVE</a> (browser extension), Lighthouse (Chrome DevTools)</li>
+<li><strong>Speed, findability:</strong> Lighthouse</li>
+<li><strong>By hand</strong> (automatic tools miss much):<ul>
+<li>keyboard only</li>
+<li>zoom 200 %</li>
+<li>colour-blindness emulation (Chrome DevTools → Rendering)</li>
+<li>a screen reader: VoiceOver (Mac), NVDA (Windows), TalkBack (Android)</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank">Lighthouse overview</a> · <a href="https://developer.chrome.com/docs/devtools/rendering/apply-effects" target="_blank">Apply effects (vision deficiencies)</a> by Chrome for Developers · <a href="https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/" target="_blank">WCAG-EM</a> by W3C WAI
+</span>
+</section><section class="slide" id="18"><h2>Details on two important tools</h2>
+<div class="tight" style="padding-left:36px">
+
+<div style="display:flex; align-items:center; gap:30px">
+
+<img src="./Adaptive Web Design. Lecture 3_files/waveLogo.png" width="300" alt="The WAVE logo: a blue circle with a white wave, and the words WAVE web accessibility evaluation tool.">
+
+<p><strong>WAVE:</strong> use it on its website (enter a page address) or install the browser extension</p>
+</div>
+
+<div style="display:flex; align-items:center; gap:30px; margin-top:20px">
+
+<img src="./Adaptive Web Design. Lecture 3_files/lighthouseScores.png" width="460" alt="Lighthouse report scores for lecture 3: Performance 89, Accessibility 85, Best Practices 100, SEO 91.">
+
+<div>
+
+<p><strong>Lighthouse:</strong> DevTools → Lighthouse → Analyze page load</p>
+<p>Green 90–100 · orange 50–89 · red 0–49</p>
+</div>
+
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://wave.webaim.org/" target="_blank">WAVE</a> by WebAIM · Lighthouse report of this lecture (19 Oct 2026, mobile, slow 4G)
+</span>
+</section><section class="slide" id="19"><h2>Fix a page</h2>
+<div class="tight to1right">
+
+<ol>
+<li>Open the <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/3/exercise/broken.html">broken page</a></li>
+<li>Run the validator, WAVE, and a keyboard-only pass</li>
+<li>View it as <strong>Achromatopsia</strong>: DevTools → More tools → Rendering → Emulate vision deficiencies. What disappears?</li>
+<li>Listen to it with a screen reader<ul>
+<li><span class="small">For example, on a Mac: <strong>VoiceOver</strong> (Cmd + F5); <strong>VO + A</strong> reads the page; <strong>VO + U</strong> lists headings, landmarks, links</span></li>
+</ul>
+</li>
+<li>List the problems. <strong>Fix at least 5</strong></li>
+<li>Re-run the checks</li>
+</ol>
+<p>Pairs · 20 min</p>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://webaim.org/articles/voiceover/" target="_blank">Using VoiceOver to Evaluate Web Accessibility</a> by WebAIM · <a href="https://support.apple.com/guide/voiceover/welcome/mac" target="_blank">VoiceOver User Guide</a> by Apple
+</span>
+</section><section class="slide" id="20"><h2>For your word page</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Valid HTML and CSS</li>
+<li>Headings in order, landmarks, <code>lang</code></li>
+<li><code>alt</code> text, labels, readable links</li>
+<li>Contrast checked, keyboard tested, zoom 200 %</li>
+</ul>
+</div>
+</section><section class="slide" id="21"><h2>References</h2>
+<div class="compact small">
+
+<ul>
+<li><strong>WCAG:</strong> <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">quick reference</a> · <a href="https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/">WCAG 3 status</a> · <a href="https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/">WCAG-EM</a></li>
+<li><strong>Law:</strong> <a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj">Directive 2016/2102</a> · <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj">European Accessibility Act</a></li>
+<li><strong>Facts:</strong> <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">WHO: disability</a></li>
+<li><strong>Tools:</strong> <a href="https://validator.w3.org/nu/">HTML validator</a> · <a href="https://jigsaw.w3.org/css-validator/">CSS validator</a> · <a href="https://wave.webaim.org/">WAVE</a> · <a href="https://webaim.org/resources/contrastchecker/">contrast checker</a> · <a href="https://developer.chrome.com/docs/lighthouse/overview">Lighthouse</a></li>
+<li><strong>Learn:</strong> <a href="https://webaim.org/">WebAIM</a> · <a href="https://developer.mozilla.org/docs/Web/Accessibility">MDN: Accessibility</a> · <a href="https://web.dev/learn/accessibility">web.dev Learn Accessibility</a></li>
+<li><strong>Watch:</strong> <a href="https://www.w3.org/WAI/perspective-videos/">W3C: Web Accessibility Perspectives</a> (10 short videos) · <a href="https://www.youtube.com/watch?v=IhWMou12_Vk">ARIA landmark roles and screen readers</a> (2 min, 2011; dated: HTML now has built-in landmarks, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>)</li>
+</ul>
+</div>
+</section>
+    
+
+
+  <script src="./Adaptive Web Design. Lecture 3_files/marked.min.js.download"></script>
+  <script src="./Adaptive Web Design. Lecture 3_files/highlight.min.js.download"></script>
+  
+ <section class="slide" id="end">
+    <div class="place">
+      <h2>Thank you for your attention and participation!<br><br>
+      Questions?</h2>
+  </div>
+  </section>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="-5" aria-valuetext="Slideshow Progress: -5%"></div>
+
+  <!-- <footer class="badge">
+    <a href="http://www.cs.ubbcluj.ro/~sanda/html/feedback/">Leave a feedback</a>
+  </footer> -->
+  <script>
+    // Load the configuration file
+        fetch('config.json')
+            .then(response => response.json())
+            .then(config => {
+                // Set the title and author dynamically
+                document.body.classList.add('lang-' + (config.lang || 'en'));  // ribbon colour: en | ro | de
+                document.getElementById('presentation-title').innerText = config.title;
+                document.getElementById('presentation-author').content = config.author;
+                document.getElementById('title').innerText = config.title;
+                //document.getElementById('author').innerText = config.author;
+
+                const authorElem = document.getElementById('author');
+
+                const link = document.createElement('a');
+                link.href = config.website;
+                link.textContent = config.author;
+
+                authorElem.appendChild(link);
+                authorElem.append(", " + config.author_details);
+                
+                const slideFiles = config.slideFiles;
+                window.slidesReady = makeSlides(config.slideFiles);
+                //window.slidesReady = makeSlides(); // as above
+
+                window.slidesReady.then(() => {
+                let script = document.createElement("script");
+                script.src = "https://www.cs.ubbcluj.ro/~sanda/includes/js/shower.min.js";
+                document.body.appendChild(script);
+                });
+            })
+            .catch(error => console.error('Error loading configuration:', error));
+
+
+    //const slideFiles = config.slideFiles;
+
+    // const slidesContainer = document.getElementById("slides");
+    let target = document.getElementsByTagName("header")[0];
+    let currentSlideNo = 0;
+    //let slides = [];
+
+    // Fetch all slide files at once, then insert them in the order of config.json.
+    // A file that fails to load becomes a red "Missing slide" slide.
+    async function makeSlides(slideFiles) {
+      const texts = await Promise.all(slideFiles.map(file =>
+        fetch(file)
+          .then(res => {
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            return res.text();
+          })
+          .catch(e => {
+            console.error("Error loading", file, e);
+            return '## <span class="attention">Missing slide: ' + file + '</span>';
+          })
+      ));
+
+      for (let text of texts) {
+        const newSlide = document.createElement("section");
+        newSlide.className = "slide";
+        newSlide.innerHTML = marked.parse(text);
+
+        newSlide.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+
+        currentSlideNo++;
+        newSlide.id = currentSlideNo;
+
+        target.after(newSlide);
+        target = newSlide;
+      }
+    }
+ // makeSlides();
+  </script>
+
+
+
+<script src="./Adaptive Web Design. Lecture 3_files/shower.min.js.download"></script><section role="region" aria-live="assertive" aria-relevant="additions" aria-label="Slide Content: Auto-updating" class="region"></section></body></html>

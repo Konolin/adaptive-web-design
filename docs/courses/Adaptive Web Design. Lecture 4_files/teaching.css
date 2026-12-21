@@ -1,0 +1,153 @@
+/* Teaching decks — shared by sem/, 1/, 2/ (loaded after the Shower "ribbon" theme).
+   Replaces the two old sheets (subject/style.css + SO1e/style.css). */
+
+/* ---- Language colour: <body class="... lang-en|ro|de"> (set from config.json "lang") ---- */
+.shower          { --accent: #80221b; }   /* en (default) */
+.shower.lang-ro  { --accent: #008cd1; }
+.shower.lang-de  { --accent: #009344; }   /* UBB manual dark green (was teal #10897c, the manual's Hungarian colour) */
+
+/* ribbon with the slide number: a clipped box instead of ribbonENG/RO/DE.svg */
+.slide::after {
+  background-image: none;
+  background-color: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.badge a { background: var(--accent); }
+
+/* ---- Deck header (list view): a full-width band in the language colour ----
+   88% of --accent + black, so the white text passes AA in en, ro and de (11.1 / 4.6 / 5.0).
+   The band reaches up to the top of the page whatever the body padding is (no grey strip).
+   The name is a link: a thin underline marks it, colour is not the only cue. */
+.shower.list .caption {
+  margin: 0 0 30px; padding: 26px 15px 22px;
+  background: #711e18; background: color-mix(in srgb, var(--accent) 88%, black);
+  box-shadow: 0 0 0 100vmax #711e18; box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--accent) 88%, black);
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
+}
+.shower.list .caption h1 { color: #fff; font-size: 44px; font-weight: 400; line-height: 1.15; }
+.shower.list .caption p  { color: #fff; font-size: 20px; margin-top: 6px; }
+.shower.list .caption a  { color: #fff; text-decoration: underline; text-decoration-thickness: 1px;
+                          text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.7); }
+
+.shower { --slide-ratio: calc(16 / 9); }
+
+/* ---- Nudging: to<N><direction> moves an element N em (position: relative), N = 1..20.
+   Classes on different axes combine: <div class="to2bottom to5right">.
+   Two on the SAME axis do not add up (the later rule below wins) — nest divs for that. ---- */
+.to1right  { position: relative; left: 1em; }
+.to2right  { position: relative; left: 2em; }
+.to3right  { position: relative; left: 3em; }
+.to4right  { position: relative; left: 4em; }
+.to5right  { position: relative; left: 5em; }
+.to6right  { position: relative; left: 6em; }
+.to7right  { position: relative; left: 7em; }
+.to8right  { position: relative; left: 8em; }
+.to9right  { position: relative; left: 9em; }
+.to10right  { position: relative; left: 10em; }
+.to11right  { position: relative; left: 11em; }
+.to12right  { position: relative; left: 12em; }
+.to13right  { position: relative; left: 13em; }
+.to14right  { position: relative; left: 14em; }
+.to15right  { position: relative; left: 15em; }
+.to16right  { position: relative; left: 16em; }
+.to17right  { position: relative; left: 17em; }
+.to18right  { position: relative; left: 18em; }
+.to19right  { position: relative; left: 19em; }
+.to20right  { position: relative; left: 20em; }
+
+.to1left   { position: relative; right: 1em; }
+.to2left   { position: relative; right: 2em; }
+.to3left   { position: relative; right: 3em; }
+.to4left   { position: relative; right: 4em; }
+.to5left   { position: relative; right: 5em; }
+.to6left   { position: relative; right: 6em; }
+.to7left   { position: relative; right: 7em; }
+.to8left   { position: relative; right: 8em; }
+.to9left   { position: relative; right: 9em; }
+.to10left   { position: relative; right: 10em; }
+.to11left   { position: relative; right: 11em; }
+.to12left   { position: relative; right: 12em; }
+.to13left   { position: relative; right: 13em; }
+.to14left   { position: relative; right: 14em; }
+.to15left   { position: relative; right: 15em; }
+.to16left   { position: relative; right: 16em; }
+.to17left   { position: relative; right: 17em; }
+.to18left   { position: relative; right: 18em; }
+.to19left   { position: relative; right: 19em; }
+.to20left   { position: relative; right: 20em; }
+
+.to1top    { position: relative; bottom: 1em; }
+.to2top    { position: relative; bottom: 2em; }
+.to3top    { position: relative; bottom: 3em; }
+.to4top    { position: relative; bottom: 4em; }
+.to5top    { position: relative; bottom: 5em; }
+.to6top    { position: relative; bottom: 6em; }
+.to7top    { position: relative; bottom: 7em; }
+.to8top    { position: relative; bottom: 8em; }
+.to9top    { position: relative; bottom: 9em; }
+.to10top    { position: relative; bottom: 10em; }
+.to11top    { position: relative; bottom: 11em; }
+.to12top    { position: relative; bottom: 12em; }
+.to13top    { position: relative; bottom: 13em; }
+.to14top    { position: relative; bottom: 14em; }
+.to15top    { position: relative; bottom: 15em; }
+.to16top    { position: relative; bottom: 16em; }
+.to17top    { position: relative; bottom: 17em; }
+.to18top    { position: relative; bottom: 18em; }
+.to19top    { position: relative; bottom: 19em; }
+.to20top    { position: relative; bottom: 20em; }
+
+.to1bottom { position: relative; top: 1em; }
+.to2bottom { position: relative; top: 2em; }
+.to3bottom { position: relative; top: 3em; }
+.to4bottom { position: relative; top: 4em; }
+.to5bottom { position: relative; top: 5em; }
+.to6bottom { position: relative; top: 6em; }
+.to7bottom { position: relative; top: 7em; }
+.to8bottom { position: relative; top: 8em; }
+.to9bottom { position: relative; top: 9em; }
+.to10bottom { position: relative; top: 10em; }
+.to11bottom { position: relative; top: 11em; }
+.to12bottom { position: relative; top: 12em; }
+.to13bottom { position: relative; top: 13em; }
+.to14bottom { position: relative; top: 14em; }
+.to15bottom { position: relative; top: 15em; }
+.to16bottom { position: relative; top: 16em; }
+.to17bottom { position: relative; top: 17em; }
+.to18bottom { position: relative; top: 18em; }
+.to19bottom { position: relative; top: 19em; }
+.to20bottom { position: relative; top: 20em; }
+
+/* ---- Spacing and size (wrap content in <div class="...">) ---- */
+/* The theme's line height is 2: great for 4 bullets, too airy for 7.
+   Applies to the wrapper and everything inside it. */
+.compact, .compact li, .compact p { line-height: 1.5; }
+.tight,   .tight li,   .tight p   { line-height: 1.25; }
+.compact ul, .compact ol, .tight ul, .tight ol { margin-bottom: 0.5em; }
+
+.small   { font-size: 0.85em; }
+.smaller { font-size: 0.7em; }
+.large   { font-size: 1.2em; }
+
+/* ---- Text helpers ---- */
+.normal-text { font-style: normal; }
+.em          { font-style: italic; }
+.strong      { font-weight: bold; }
+.dimText     { color: gray; }
+.attention   { color: red; }
+.loudText, .slide h2 .loudText { color: rgb(88, 90, 94); }
+.rightText   { text-align: right; }
+.centerText  { text-align: center; }
+.noBullet    { list-style-type: none; }
+.noBullet > li::before { content: none; }  /* the theme draws bullets with ::before */
+
+/* ---- Layout helpers ---- */
+.tofront  { position: relative; z-index: 1; }
+.absolute { position: absolute; }
+.hide     { opacity: 0; visibility: hidden; }
+
+.block { display: table; padding: 1rem; }
+.block > img { display: table-cell; }
+.block > div { display: table-cell; vertical-align: top; padding-left: 1rem; }
+
+iframe { border: 0; margin: 0; overflow: hidden; }

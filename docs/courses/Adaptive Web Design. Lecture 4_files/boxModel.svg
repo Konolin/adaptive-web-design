@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" width="520" height="330" role="img" aria-labelledby="t d">
+<title id="t">The CSS box model</title>
+<desc id="d">Four nested boxes, from the outside in: margin, border, padding and content.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1d2733}</style>
+<rect x="10" y="10" width="500" height="310" fill="#eceff3" stroke="#8a97a6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="22" y="30" font-size="15" font-weight="bold">margin</text>
+<rect x="55" y="45" width="410" height="230" fill="#4a5a6b"/>
+<text x="67" y="67" font-size="15" font-weight="bold" style="fill:#fff">border</text>
+<rect x="75" y="75" width="370" height="190" fill="#d8e6f3"/>
+<text x="87" y="97" font-size="15" font-weight="bold">padding</text>
+<rect x="115" y="115" width="290" height="110" fill="#fff" stroke="#8a97a6"/>
+<text x="260" y="176" font-size="18" text-anchor="middle" font-weight="bold">content</text>
+</svg>

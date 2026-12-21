@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title id="presentation-title">Adaptive Web Design. Lecture 4</title>
+  
+  <!--<base target="_blank">--><base href="." target="_blank">
+  <meta name="author" content="Sanda-Maria AVRAM" id="presentation-author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adaptive Web Design, lecture 3: standards in practice. Semantic HTML, validators, accessibility, and how to check a page.">
+  <!-- theme: Shower "ribbon" (adjust the path to where the theme is published) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 4_files/styles.css">
+  <!-- ours: language colour, nudging, spacing -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 4_files/teaching.css">
+  <!-- code highlighting (highlight.js: html, css, js, bash ... are in the common build) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 4_files/vs.min.css">
+</head>
+
+<body class="shower list lang-en">
+
+  <header class="caption">
+    <h1 id="title">Adaptive Web Design. Lecture 4</h1>
+    <p id="author"><a href="http://www.cs.ubbcluj.ro/~sanda">Sanda-Maria AVRAM</a>, Ph.D.</p>
+  </header><section class="slide" id="1"><div class="to1top small">
+
+<h2>Overview</h2>
+<div class="to1bottom to6right">
+
+<ul>
+<li><strong>Foundations:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#3">HTML</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#5">head</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#6">body</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#8">selectors</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#9">the box</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#11">units</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#12">positioning</a></li>
+<li><strong>Layout:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#14">flow</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#15">Flexbox</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#16">Grid</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#18">queries</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#21">images</a></li>
+<li><strong>Patterns:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#23">layouts</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#24">navigation</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#25">menu button</a></li>
+<li><strong>Practice:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#27">sketch</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#28">test</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#29">try it</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#30">your word</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/#31">References</a></strong></li>
+</ul>
+</div></div>
+</section><section class="slide" id="2"><h2 class="shout">Foundations</h2>
+</section><section class="slide" id="3"><h2>HTML: remember</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Structure</strong>, not looks: headings in order, one <code>&lt;h1&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code> (lecture 3)</li>
+<li><code>alt</code>, <code>&lt;label&gt;</code>, <code>lang</code>: the basics of accessibility</li>
+<li>Lists for lists, <strong>tables for data</strong>, never for layout</li>
+<li><code>&lt;button&gt;</code> for actions, <code>&lt;a href&gt;</code> for going somewhere</li>
+<li>Validate: the browser repairs errors <strong>silently</strong></li>
+</ul>
+</div>
+</section><section class="slide" id="4"><h2>The page skeleton: the head</h2>
+<div class="small to2right">
+
+<pre><code class="language-html hljs language-xml" style="line-height:1.35" data-highlighted="yes"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"en"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Rhythm<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"stylesheet"</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"style.css"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span></code></pre>
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li><strong>viewport:</strong> without it, a phone shrinks a wide layout</li>
+<li>CSS goes in a <strong>separate file</strong></li>
+</ul>
+</div>
+</section><section class="slide" id="5"><h2>CSS and JavaScript in the head</h2>
+<style>.gap > ul > li { margin-bottom: 0.45em; }</style>
+
+<div class="smaller tight to2right">
+
+<pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"stylesheet"</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"style.css"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"app.js"</span> <span class="hljs-attr">defer</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+</div>
+
+<div class="tight to1right gap">
+
+<ul>
+<li><strong>CSS</strong><ul>
+<li><span class="small">comes <strong>first</strong>: a JavaScript file placed after a stylesheet waits for it</span></li>
+</ul>
+</li>
+<li><strong>JavaScript</strong><ul>
+<li><span class="small"><code>defer</code>: loads while the page is read, runs after the HTML is parsed, in order</span></li>
+<li><span class="small"><code>async</code>: runs as soon as it arrives, in any order: for independent scripts</span></li>
+<li><span class="small">end of <code>&lt;body&gt;</code>: the old place for scripts; <code>defer</code> in the head is the usual choice now</span></li>
+</ul>
+</li>
+</ul>
+</div>
+</section><section class="slide" id="6"><h2>The body: structure and meaning</h2>
+<div class="smaller">
+
+<table>
+<thead>
+<tr>
+<th align="left">element</th>
+<th align="left">means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>&lt;header&gt;</code></td>
+<td align="left">the introduction of the page or of a section</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;nav&gt;</code></td>
+<td align="left">a block of navigation links</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;main&gt;</code></td>
+<td align="left">the main content: one per page</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;section&gt;</code></td>
+<td align="left">a group of content on one theme, with a heading</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;article&gt;</code></td>
+<td align="left">content that stands alone: a post, a card, an entry</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;aside&gt;</code></td>
+<td align="left">related, secondary content</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;footer&gt;</code></td>
+<td align="left">closing information: author, date, links</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="small to1right">
+
+<p><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> have <strong>no meaning</strong>: use them only when nothing else fits.</p>
+</div>
+</section><section class="slide" id="7"><h2>Block and inline</h2>
+<div class="next">
+
+<div class="small">
+
+<table>
+<thead>
+<tr>
+<th align="left"><code>display</code></th>
+<th align="left">behaves as</th>
+<th align="left">for example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>block</code></td>
+<td align="left">own line, full width</td>
+<td align="left"><code>div</code> <code>p</code> <code>h1</code> <code>ul</code></td>
+</tr>
+<tr>
+<td align="left"><code>inline</code></td>
+<td align="left">flows inside the text</td>
+<td align="left"><code>span</code> <code>a</code> <code>strong</code></td>
+</tr>
+<tr>
+<td align="left"><code>inline-block</code></td>
+<td align="left">flows like text, has width and height</td>
+<td align="left">buttons, icons</td>
+</tr>
+<tr>
+<td align="left"><code>flex</code> <code>grid</code></td>
+<td align="left">a container that lays out its children</td>
+<td align="left">later in this lecture</td>
+</tr>
+<tr>
+<td align="left"><code>none</code></td>
+<td align="left">not shown, and <strong>hidden from screen readers</strong> too</td>
+<td align="left"></td>
+</tr>
+</tbody></table>
+</div>
+
+</div>
+</section><section class="slide" id="8"><h2>Selecting elements</h2>
+<div class="next">
+
+<div class="small">
+
+<table>
+<thead>
+<tr>
+<th align="left">selector</th>
+<th align="left">selects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>p</code></td>
+<td align="left">every paragraph (an element)</td>
+</tr>
+<tr>
+<td align="left"><code>.card</code></td>
+<td align="left">every element with <code>class="card"</code></td>
+</tr>
+<tr>
+<td align="left"><code>#menu</code></td>
+<td align="left">the one element with <code>id="menu"</code></td>
+</tr>
+<tr>
+<td align="left"><code>nav ul</code></td>
+<td align="left">any <code>ul</code> inside a <code>nav</code></td>
+</tr>
+<tr>
+<td align="left"><code>.row &gt; *</code></td>
+<td align="left">every direct child of <code>.row</code> (<code>*</code> = any element)</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="small to1right">
+
+<p>Which rule wins: the <strong>more specific</strong> selector (id, then class, then element); if equal, the <strong>later</strong> one.</p>
+</div>
+
+</div>
+</section><section class="slide" id="9"><h2>The box model</h2>
+<div class="next">
+
+<div style="display:flex; align-items:center; gap:36px; padding-left:36px">
+
+<img src="./Adaptive Web Design. Lecture 4_files/boxModel.svg" height="260" alt="The CSS box model: from the outside in, margin, border, padding and content.">
+
+<div>
+
+<div class="tight">
+
+<ul>
+<li>Every element is a <strong>box</strong></li>
+<li><strong>margin</strong> outside, then <strong>border</strong>, <strong>padding</strong>, <strong>content</strong></li>
+<li>Size it with <code>width</code> and <code>height</code>, space it with <code>padding</code> and <code>margin</code></li>
+</ul>
+</div>
+
+<div class="smaller tight to4right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span>;
+<span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span> <span class="hljs-number">20px</span>;
+<span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span> <span class="hljs-number">20px</span> <span class="hljs-number">30px</span> <span class="hljs-number">40px</span>;
+</code></pre>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model" target="_blank">Introduction to the CSS box model</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="10"><h2>box-sizing: border-box</h2>
+<style>.gap > ul > li { margin-bottom: 0.45em; }</style>
+
+<div class="tight to1right next gap">
+
+<ul>
+<li>Default (<code>content-box</code>): <code>width</code> is the <strong>content</strong> only<ul>
+<li><span class="small"><code>width: 300px</code> + <code>padding: 20px</code> + <code>border: 2px</code> → <strong>344 px</strong> on the page</span></li>
+</ul>
+</li>
+<li><code>border-box</code>: <code>width</code> includes padding and border<ul>
+<li><span class="small">the same box is <strong>300 px</strong>; the content shrinks instead</span></li>
+</ul>
+</li>
+<li><code>width: 100%</code> plus padding no longer sticks out of its parent</li>
+<li>Right-click → <strong>Inspect</strong>: DevTools draws the content, padding, border and margin of any element</li>
+</ul>
+</div>
+
+<div class="smaller to1right next">
+
+<pre><code class="language-css hljs" data-highlighted="yes">*, *<span class="hljs-selector-pseudo">::before</span>, *<span class="hljs-selector-pseudo">::after</span> { <span class="hljs-attribute">box-sizing</span>: border-box; }   <span class="hljs-comment">/* first rule of most stylesheets */</span>
+</code></pre>
+</div>
+</section><section class="slide" id="11"><h2>Relative units</h2>
+<div class="next">
+
+<div class="smaller to1right">
+
+<p>Font-based units start from the browser's base font size: <strong>16 px</strong>, unless the user changes it. Do not set it in <code>px</code>; thin borders (1 px) can stay in <code>px</code>.</p>
+</div>
+
+<div class="smaller">
+
+<table>
+<thead>
+<tr>
+<th align="left">unit</th>
+<th align="left">is relative to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rem</code></td>
+<td align="left">the root (<code>&lt;html&gt;</code>) font size: the same everywhere</td>
+</tr>
+<tr>
+<td align="left"><code>em</code></td>
+<td align="left">the element's own font size: <strong>compounds</strong> when nested</td>
+</tr>
+<tr>
+<td align="left"><code>%</code></td>
+<td align="left">the size of the parent</td>
+</tr>
+<tr>
+<td align="left"><code>ch</code></td>
+<td align="left">the width of the digit 0</td>
+</tr>
+<tr>
+<td align="left"><code>vw</code> <code>vh</code></td>
+<td align="left">1 % of the viewport <strong>width</strong> / <strong>height</strong></td>
+</tr>
+<tr>
+<td align="left"><code>fr</code></td>
+<td align="left">one share of the free space in a Grid</td>
+</tr>
+</tbody></table>
+</div>
+
+
+</div>
+</section><section class="slide" id="12"><h2>Positioning</h2>
+<div class="smaller next">
+
+<table>
+<thead>
+<tr>
+<th align="left"><code>position</code></th>
+<th align="left">the element is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>static</code></td>
+<td align="left">in the normal flow (default)</td>
+</tr>
+<tr>
+<td align="left"><code>relative</code></td>
+<td align="left">in the flow, then <strong>shifted</strong> from its place; its original space stays empty</td>
+</tr>
+<tr>
+<td align="left"><code>absolute</code></td>
+<td align="left">out of the flow; placed against the nearest positioned ancestor</td>
+</tr>
+<tr>
+<td align="left"><code>fixed</code></td>
+<td align="left">placed against the viewport; stays when you scroll</td>
+</tr>
+<tr>
+<td align="left"><code>sticky</code></td>
+<td align="left">in the flow, then sticks when it would scroll away</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="small to1right next">
+
+<p>Not <code>static</code>? Then <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> and <code>z-index</code> take effect.</p>
+</div>
+
+<div class="small to1right next">
+
+<p>For small things (a badge, a sticky header). <strong>Layout is for Flexbox and Grid.</strong></p>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/position" target="_blank">position</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="13"><h2 class="shout">Layout</h2>
+</section><section class="slide" id="14"><h2>Start with the normal flow</h2>
+<div class="next">
+
+<div class="compact to1right">
+
+<ul>
+<li>Without CSS, HTML already <strong>adapts</strong>: text wraps at any width</li>
+<li>Keep lines readable: about <strong>65 characters</strong></li>
+<li>Add layout only where the flow is not enough</li>
+</ul>
+</div>
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-tag">main</span> { <span class="hljs-attribute">max-width</span>: <span class="hljs-number">65ch</span>; <span class="hljs-attribute">margin-inline</span>: auto; <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span>; }
+</code></pre>
+</div>
+
+</div>
+</section><section class="slide" id="15"><h2>Flexbox: one direction</h2>
+<div class="next">
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-class">.row</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-wrap</span>: wrap; <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>; }
+<span class="hljs-selector-class">.row</span> &gt; * { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">15rem</span>; }   <span class="hljs-comment">/* grow, shrink, start at 15rem */</span>
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>One axis: a row <strong>or</strong> a column</li>
+<li>The <strong>content</strong> decides the sizes</li>
+<li>Menus, rows of buttons, centring</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank">Basic concepts of flexbox</a> by MDN Web Docs · <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">A Complete Guide to Flexbox</a> by CSS-Tricks
+</span>
+</section><section class="slide" id="16"><h2>Grid: rows and columns</h2>
+<div class="next">
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-class">.cards</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">15rem</span>, <span class="hljs-number">1</span>fr)); }
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Two axes at once: the <strong>layout</strong> decides</li>
+<li><code>auto-fit</code> + <code>minmax</code>: as many columns as fit, <strong>no media query</strong></li>
+<li>Page areas, galleries, card lists</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout" target="_blank">Basic concepts of grid layout</a> by MDN Web Docs · <a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank">A Complete Guide to Grid</a> by CSS-Tricks
+</span>
+</section><section class="slide" id="17"><h2>Flexbox or Grid?</h2>
+<div class="next">
+
+<div class="small">
+
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Flexbox</th>
+<th align="left">Grid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">axes</td>
+<td align="left">one</td>
+<td align="left">two</td>
+</tr>
+<tr>
+<td align="left">who decides</td>
+<td align="left">the content</td>
+<td align="left">the layout</td>
+</tr>
+<tr>
+<td align="left">good for</td>
+<td align="left">menus, button rows, centring</td>
+<td align="left">page areas, galleries, forms</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>Use <strong>both</strong>: Grid for the page, Flexbox inside its parts.</p>
+</div>
+</section><section class="slide" id="18"><h2>Media queries</h2>
+<div class="next">
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-class">.cards</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">gap</span>: <span class="hljs-number">1rem</span>; }
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">40em</span>) { <span class="hljs-selector-class">.cards</span> { <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">1</span>fr; } }
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>A breakpoint goes <strong>where your content breaks</strong>, not at a device width</li>
+<li>Use <code>em</code>: it follows the user's font size</li>
+<li>Mobile first: the base is the small screen, <code>min-width</code> adds</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank">Using media queries</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="19"><h2>Container queries</h2>
+<div class="next">
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-class">.cards</span> { <span class="hljs-attribute">container-type</span>: inline-size; }
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">30em</span>) { <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">display</span>: flex; } }
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>The component reacts to the width of <strong>its container</strong>, not the screen</li>
+<li>The same card: narrow in a sidebar, wide in the main area</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" target="_blank">Container queries</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="20"><h2>Sizes that flow</h2>
+<div class="next">
+
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.5rem</span>, <span class="hljs-number">4vw</span>, <span class="hljs-number">2.5rem</span>); }   <span class="hljs-comment">/* min, preferred, max */</span>
+<span class="hljs-selector-class">.thumb</span> { <span class="hljs-attribute">aspect-ratio</span>: <span class="hljs-number">16</span> / <span class="hljs-number">9</span>; <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>; <span class="hljs-attribute">object-fit</span>: cover; }
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li><code>clamp()</code>: a size that flows between two limits, <strong>no breakpoint</strong></li>
+<li><code>aspect-ratio</code>: keeps the shape before the image has loaded</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank">clamp()</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" target="_blank">aspect-ratio</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="21"><h2>Images that adapt</h2>
+<div class="next">
+
+<div class="compact to1right">
+
+<ul>
+<li><code>max-width: 100%; height: auto</code>: never wider than the box</li>
+<li><code>width</code> and <code>height</code> attributes: the space is reserved, nothing jumps</li>
+<li><code>srcset</code> and <code>sizes</code>: the browser picks the right file</li>
+<li><code>&lt;picture&gt;</code>: a different crop for small screens</li>
+<li><code>loading="lazy"</code>: load it when it is near</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images" target="_blank">Responsive images</a> by MDN Web Docs
+</span>
+</section><section class="slide" id="22"><h2 class="shout">Patterns</h2>
+</section><section class="slide" id="23"><h2>Three layout patterns</h2>
+<div class="to1right" style="display:flex; flex-direction:column; gap:6px">
+
+<div style="display:flex; align-items:center; gap:20px"><div style="width:250px"><strong>Mostly fluid</strong><br><span class="small">columns shrink, then stack</span></div><img src="./Adaptive Web Design. Lecture 4_files/patternMostlyFluid.svg" height="88" alt="Mostly fluid: three columns that shrink with the screen and stack on a narrow screen."></div>
+
+<div style="display:flex; align-items:center; gap:20px"><div style="width:250px"><strong>Column drop</strong><br><span class="small">the last column drops below</span></div><img src="./Adaptive Web Design. Lecture 4_files/patternColumnDrop.svg" height="88" alt="Column drop: the third column drops below the first two on a medium screen, then all stack."></div>
+
+<div style="display:flex; align-items:center; gap:20px"><div style="width:250px"><strong>Off-canvas</strong><br><span class="small">the menu waits off screen</span></div><img src="./Adaptive Web Design. Lecture 4_files/patternOffCanvas.svg" height="88" alt="Off-canvas: a menu beside the content, then a menu button that opens it on a narrow screen."></div>
+
+</div>
+</section><section class="slide" id="24"><h2>Four navigation patterns</h2>
+<div style="text-align:center">
+
+<img src="./Adaptive Web Design. Lecture 4_files/navPatterns.svg" height="250" alt="Four phone screens: links always visible in a top bar; priority plus, with the main links and a more button; a menu button that opens a list; a bar of icons at the bottom.">
+
+</div>
+
+<div class="small to1right">
+
+<p>Few links: always visible. Many links: a menu button.</p>
+</div>
+</section><section class="slide" id="25"><h2>A menu button, done right</h2>
+<div class="small tight to2right">
+
+<pre><code class="language-html hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">aria-expanded</span>=<span class="hljs-string">"false"</span> <span class="hljs-attr">aria-controls</span>=<span class="hljs-string">"menu"</span>&gt;</span>Menu<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"menu"</span>&gt;</span> … <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>A real <code>&lt;button&gt;</code>: keyboard and screen readers work (lecture 3)</li>
+<li>Switch <code>aria-expanded</code> to <code>true</code> when it opens</li>
+<li>Keep the focus <strong>visible</strong>; Esc closes it</li>
+</ul>
+</div>
+</section><section class="slide" id="26"><h2 class="shout">Practice</h2>
+</section><section class="slide" id="27"><h2>Sketch the small screen first</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Paper: one box per content block, in the order of the <strong>content</strong></li>
+<li>Start with the <strong>smallest</strong> screen, then widen: where does it break?</li>
+<li>Two sketches are enough: narrow and wide</li>
+<li>You can do this for your word page</li>
+</ul>
+</div>
+</section><section class="slide" id="28"><h2>Test it</h2>
+<div class="compact to1right">
+
+<ul>
+<li>DevTools <strong>device mode</strong>: drag the width, rotate, slow the network</li>
+<li>A <strong>real phone</strong>, at least once</li>
+<li>Zoom to <strong>200 %</strong>; at <strong>320 px</strong> wide there must be no sideways scrolling</li>
+<li>Then the keyboard (lecture 3)</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" target="_blank">Understanding 1.4.10: Reflow</a> by W3C WAI
+</span>
+</section><section class="slide" id="29"><h2>Try it · 5 min</h2>
+<div class="compact to1right">
+
+<ol>
+<li>Open the <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/4/demo/layouts.html">layout demo</a></li>
+<li>Drag the window narrower: <strong>which section breaks?</strong> Why?</li>
+<li>Right-click the box in section 4 → <strong>Inspect</strong>: name its content, padding, border and margin</li>
+</ol>
+</div>
+</section><section class="slide" id="30"><h2>For your word page</h2>
+<div class="compact to1right">
+
+<ul>
+<li>One column first; add layout only where it helps</li>
+<li><code>max-width</code> on text; relative units</li>
+<li>Images: <code>max-width: 100%; height: auto</code></li>
+<li>One Grid or Flexbox for cards or a gallery</li>
+<li>Test at 320 px and 200 %, with the keyboard</li>
+</ul>
+</div>
+</section><section class="slide" id="31"><h2>References</h2>
+<div class="compact small">
+
+<ul>
+<li><strong>Learn:</strong> <a href="https://web.dev/learn/css">web.dev Learn CSS</a> · <a href="https://web.dev/learn/design">web.dev Learn Responsive Design</a></li>
+<li><strong>Look up:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN: CSS</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN: HTML</a></li>
+<li><strong>Guides:</strong> <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">CSS-Tricks: Flexbox</a> · <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">CSS-Tricks: Grid</a></li>
+<li><strong>Accessibility:</strong> <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 quick reference</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">1.4.10 Reflow</a></li>
+</ul>
+</div>
+</section>
+    
+
+
+  <script src="./Adaptive Web Design. Lecture 4_files/marked.min.js.download"></script>
+  <script src="./Adaptive Web Design. Lecture 4_files/highlight.min.js.download"></script>
+  
+ <section class="slide" id="end">
+    <div class="place">
+      <h2>Thank you for your attention and participation!<br><br>
+      Questions?</h2>
+  </div>
+  </section>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="-3" aria-valuetext="Slideshow Progress: -3%"></div>
+
+  <!-- <footer class="badge">
+    <a href="http://www.cs.ubbcluj.ro/~sanda/html/feedback/">Leave a feedback</a>
+  </footer> -->
+  <script>
+    // Load the configuration file
+        fetch('config.json')
+            .then(response => response.json())
+            .then(config => {
+                // Set the title and author dynamically
+                document.body.classList.add('lang-' + (config.lang || 'en'));  // ribbon colour: en | ro | de
+                document.getElementById('presentation-title').innerText = config.title;
+                document.getElementById('presentation-author').content = config.author;
+                document.getElementById('title').innerText = config.title;
+                //document.getElementById('author').innerText = config.author;
+
+                const authorElem = document.getElementById('author');
+
+                const link = document.createElement('a');
+                link.href = config.website;
+                link.textContent = config.author;
+
+                authorElem.appendChild(link);
+                authorElem.append(", " + config.author_details);
+                
+                const slideFiles = config.slideFiles;
+                window.slidesReady = makeSlides(config.slideFiles);
+                //window.slidesReady = makeSlides(); // as above
+
+                window.slidesReady.then(() => {
+                let script = document.createElement("script");
+                script.src = "../../../../includes/js/shower.min.js";
+                document.body.appendChild(script);
+                });
+            })
+            .catch(error => console.error('Error loading configuration:', error));
+
+
+    //const slideFiles = config.slideFiles;
+
+    // const slidesContainer = document.getElementById("slides");
+    let target = document.getElementsByTagName("header")[0];
+    let currentSlideNo = 0;
+    //let slides = [];
+
+    // Fetch all slide files at once, then insert them in the order of config.json.
+    // A file that fails to load becomes a red "Missing slide" slide.
+    async function makeSlides(slideFiles) {
+      const texts = await Promise.all(slideFiles.map(file =>
+        fetch(file)
+          .then(res => {
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            return res.text();
+          })
+          .catch(e => {
+            console.error("Error loading", file, e);
+            return '## <span class="attention">Missing slide: ' + file + '</span>';
+          })
+      ));
+
+      for (let text of texts) {
+        const newSlide = document.createElement("section");
+        newSlide.className = "slide";
+        newSlide.innerHTML = marked.parse(text);
+
+        newSlide.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+
+        currentSlideNo++;
+        newSlide.id = currentSlideNo;
+
+        target.after(newSlide);
+        target = newSlide;
+      }
+    }
+ // makeSlides();
+  </script>
+
+
+
+<script src="./Adaptive Web Design. Lecture 4_files/shower.min.js.download"></script><section role="region" aria-live="assertive" aria-relevant="additions" aria-label="Slide Content: Auto-updating" class="region"></section></body></html>

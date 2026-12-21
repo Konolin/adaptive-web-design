@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title id="presentation-title">Adaptive Web Design. Lecture 8</title>
+  
+  <!--<base target="_blank">--><base href="." target="_blank">
+  <meta name="author" content="Sanda-Maria AVRAM" id="presentation-author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adaptive Web Design, lecture 3: standards in practice. Semantic HTML, validators, accessibility, and how to check a page.">
+  <!-- theme: Shower "ribbon" (adjust the path to where the theme is published) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 8_files/styles.css">
+  <!-- ours: language colour, nudging, spacing -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 8_files/teaching.css">
+  <!-- code highlighting (highlight.js: html, css, js, bash ... are in the common build) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 8_files/vs.min.css">
+</head>
+
+<body class="shower list lang-en">
+
+  <header class="caption">
+    <h1 id="title">Adaptive Web Design. Lecture 8</h1>
+    <p id="author"><a href="http://www.cs.ubbcluj.ro/~sanda">Sanda-Maria AVRAM</a>, Ph.D.</p>
+  </header><section class="slide" id="1"><div class="to1top small">
+
+<h2>Overview</h2>
+<div class="to1bottom to6right">
+
+<ul>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#2">Remember?</a></strong></li>
+<li><strong>From idea to look:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#5">three words</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#6">mood board</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#8">style tile</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#9">cheap first</a></li>
+<li><strong>Principles:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#11">C.R.A.P.</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#12">example</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#13">hierarchy</a></li>
+<li><strong>A small design system:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#15">why</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#16">tokens</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#17">atoms</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#18">states</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#19">style guide</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#20">Try it</a></strong> · <strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#21">Your word</a></strong> · <strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/8/#22">References</a></strong> <!-- · Footnotes: add `?notes` to the address --></li>
+</ul>
+</div></div>
+</section><section class="slide" id="2"><h2>Before we start: remember?</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Who picks the font: you, or the <strong>content</strong>?</li>
+<li>What does <strong>red</strong> mean in China? And <strong>white</strong>?</li>
+<li>Why does an icon need a <strong>word</strong> next to it?</li>
+<li>What contrast does body text need?</li>
+</ul>
+</div>
+</section><section class="slide" id="3"><h2 class="shout">From idea to look</h2>
+</section><section class="slide" id="4"><h2>Where we are</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Content:</strong> your word page (lectures 2, 5-7)</li>
+<li><strong>Structure:</strong> what goes where (card sort, seminar 2)</li>
+<li><strong>Layout:</strong> paper wireframes (seminar 3)</li>
+<li><strong>Now: the look.</strong> Last, on purpose</li>
+</ul>
+</div>
+
+<div class="to2right" style="margin-top:.6em">
+
+<blockquote>
+<p>"Stay away from visual design until everything else is planned"</p>
+</blockquote>
+</div>
+
+<span class="copyright bottom">
+	Lynch and Horton, <a href="https://www.webstyleguide.com/wsg3/1-process/9-general-advice.html" target="_blank">Web Style Guide</a>, 3rd ed.
+</span>
+</section><section class="slide" id="5"><h2>Three words first</h2>
+<div class="compact to1right">
+
+<ul>
+<li>How should a visitor <strong>feel</strong>? Pick <strong>three adjectives</strong></li>
+<li><em>calm, precise, playful, warm, serious, surprising</em> …</li>
+<li>Words come <strong>before</strong> pictures: easy to agree on, easy to check</li>
+<li>Every later choice must fit <strong>all three</strong></li>
+</ul>
+</div>
+</section><section class="slide" id="6"><h2>A mood board</h2>
+<div class="compact to1right">
+
+<ul>
+<li>A <strong>collage</strong> of images that share the feeling: photos, colours, type, textures</li>
+<li>Not a design: a <strong>direction</strong> to agree on</li>
+<li>Cheap: an hour, paper or screen</li>
+<li>Collect wide, then <strong>cut</strong>: keep only what fits the three words</li>
+</ul>
+</div>
+</section><section class="slide" id="7"><h2>Making one · 4 steps</h2>
+<div class="compact to1right">
+
+<ol>
+<li>Write the <strong>three words</strong> at the top</li>
+<li><strong>Collect</strong> 20-30 images fast, from anywhere, not only websites</li>
+<li><strong>Cut</strong> to 8-10: remove all that fails one of the words</li>
+<li><strong>Name</strong> what they share: colours, shapes, light, type</li>
+</ol>
+</div>
+</section><section class="slide" id="8"><h2>A style tile</h2>
+<div style="text-align:center; line-height:0"><img src="./Adaptive Web Design. Lecture 8_files/tile.webp" width="800" style="max-width:100%" alt="A style tile for a small bakery: the adjectives warm, calm, handmade; four colour swatches (brown, golden yellow, dark green, cream) with their hex codes; a dotted texture; a large serif heading, a smaller one, a line of text with a link, a filled and an outlined button; a note: no layout, no real page, only the look."></div>
+
+<div class="to1right" style="margin-top:.4em">
+
+<ul>
+<li>Fonts, colours, buttons, links, texture: <strong>no layout</strong></li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Samantha Warren, <a href="https://alistapart.com/article/style-tiles-and-how-they-work/" target="_blank">Style Tiles and How They Work</a>, A List Apart, 2012 · Example made for this lecture
+</span>
+</section><section class="slide" id="9"><h2>Cheap first, final last</h2>
+<div style="text-align:center; line-height:0"><img class="for-light" src="./Adaptive Web Design. Lecture 8_files/fidelity.webp" width="820" style="max-width:100%" alt="Six steps from left to right: sketch, wireframe, mood board, style tile, mock-up, prototype; a bar below goes from light to dark: cheap to change and looks unfinished on the left, looks final and a change costs more on the right."><img class="for-dark" src="./Adaptive Web Design. Lecture 8_files/fidelity-dark.webp" width="820" style="max-width:100%" alt=""></div>
+
+<div class="compact to1right" style="margin-top:.4em">
+
+<ul>
+<li>Decide <strong>big things</strong> where change is cheap</li>
+<li>A finished look <strong>too early</strong> stops the discussion</li>
+</ul>
+</div>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="10"><h2 class="shout">Principles</h2>
+</section><section class="slide" id="11"><h2>Four principles: C.R.A.P.</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Contrast:</strong> if two things differ, make them <strong>very</strong> different</li>
+<li><strong>Repetition:</strong> repeat colours, fonts, shapes: the pages belong together</li>
+<li><strong>Alignment:</strong> every element lines up with something on the page</li>
+<li><strong>Proximity:</strong> what belongs together stands together</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Robin Williams, <i>The Non-Designer's Design Book</i>
+</span>
+</section><section class="slide" id="12"><h2>The same content, twice</h2>
+<div style="text-align:center; line-height:0"><img class="for-light" src="./Adaptive Web Design. Lecture 8_files/crap.webp" width="720" style="max-width:100%" alt="Two cards announce the same Web Design Meetup. Before: everything centred, three colours, two fonts, uneven gaps, a purple underlined link. After: a large bold title, when and where as two aligned lines, a short description, one blue button; notes: C one big title, R one colour and one font, A one left edge, P when and where together."><img class="for-dark" src="./Adaptive Web Design. Lecture 8_files/crap-dark.webp" width="720" style="max-width:100%" alt=""></div>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="13"><h2>First, second, third</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Decide what is read <strong>first</strong>, <strong>second</strong>, <strong>third</strong></li>
+<li>Tools: <strong>size</strong>, <strong>weight</strong>, <strong>colour</strong>, <strong>space</strong>, <strong>position</strong></li>
+<li>One thing first: if everything is bold, <strong>nothing</strong> is</li>
+<li><strong>Squint test:</strong> blur your eyes; what stays visible?</li>
+</ul>
+</div>
+</section><section class="slide" id="14"><h2 class="shout">A small design system</h2>
+</section><section class="slide" id="15"><h2>Decide once, use everywhere</h2>
+<div class="compact to1right">
+
+<ul>
+<li>A <strong>design system</strong>: the decisions, written down and reused</li>
+<li><strong>Tokens:</strong> colours, fonts, sizes, spacing</li>
+<li><strong>Components:</strong> button, card, form field, header</li>
+<li>Large ones: GOV.UK, Material Design. Yours: <strong>one CSS file</strong> + one page</li>
+</ul>
+</div>
+</section><section class="slide" id="16"><h2>Tokens: the decisions as names</h2>
+<div class="smaller tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--c-text</span>: <span class="hljs-number">#3a2a20</span>;   <span class="hljs-attr">--c-brand</span>: <span class="hljs-number">#7a3b1d</span>;
+  <span class="hljs-attr">--f-head</span>: <span class="hljs-string">"Fraunces"</span>, Georgia, serif;
+  <span class="hljs-attr">--step-2</span>: <span class="hljs-number">1.563rem</span>;  <span class="hljs-attr">--space-2</span>: <span class="hljs-number">1rem</span>;
+}
+<span class="hljs-selector-tag">h2</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--c-brand); <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">var</span>(--step-<span class="hljs-number">2</span>); }
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Change one line: the <strong>whole site</strong> follows</li>
+<li><strong>Scales</strong>, not random numbers: × 1.25 per step</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.designtokens.org/" target="_blank">W3C Design Tokens Community Group</a> (format 2025.10)
+</span>
+</section><section class="slide" id="17"><h2>From atoms to pages</h2>
+<div style="text-align:center; line-height:0"><img class="for-light" src="./Adaptive Web Design. Lecture 8_files/atomic.webp" width="840" style="max-width:100%" alt="Five boxes with arrows between them: atoms (a label, an input, a button), a molecule (a search form made of them), an organism (a site header with logo, navigation and the search form), a template (the page layout as grey boxes) and a page (the template with real content)."><img class="for-dark" src="./Adaptive Web Design. Lecture 8_files/atomic-dark.webp" width="840" style="max-width:100%" alt=""></div>
+
+<div class="compact to1right" style="margin-top:.4em">
+
+<ul>
+<li>Build <strong>small parts</strong> first, then combine them</li>
+<li>Test a part once, <strong>reuse</strong> it everywhere</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Brad Frost, <a href="https://atomicdesign.bradfrost.com/chapter-2/" target="_blank">Atomic Design</a>, 2016
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="18"><h2>Every component has states</h2>
+<div style="text-align:center; line-height:0"><img class="for-light" src="./Adaptive Web Design. Lecture 8_files/states.webp" width="780" style="max-width:100%" alt="A button in five states: default, hover (darker), focus (an orange ring around it), active (pressed, darker and lower) and disabled (grey). A text field labelled Email in four states: empty, focus (orange ring), error (red border with the message Enter a full address) and valid (green border)."><img class="for-dark" src="./Adaptive Web Design. Lecture 8_files/states-dark.webp" width="780" style="max-width:100%" alt=""></div>
+
+<div class="compact to1right" style="margin-top:.2em">
+
+<ul>
+<li>Design them all: <code>:hover</code> <code>:focus-visible</code> <code>:active</code> <code>:disabled</code></li>
+<li><strong>Focus</strong> must be visible; errors need <strong>words</strong>, not only red</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" target="_blank">WCAG 2.4.7 Focus Visible</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" target="_blank">3.3.1 Error Identification</a>
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="19"><h2>One page that shows it all</h2>
+<div class="compact to1right">
+
+<ul>
+<li>A <strong>style-guide page</strong>: every token and component on one page</li>
+<li>Colours with names, headings h1-h4, text, links, lists</li>
+<li>Buttons and fields <strong>in all states</strong>, a card, the header</li>
+<li>Check it in <strong>light, dark</strong>, at 320 px and at 1600 px</li>
+</ul>
+</div>
+</section><section class="slide" id="20"><h2>Try it · 5 min</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Write <strong>three adjectives</strong> for your word page</li>
+<li>Find <strong>three images</strong> that fit all three, from outside the web</li>
+<li>Choose <strong>two fonts</strong> and <strong>three colours</strong>: do they fit the words?</li>
+<li>Swap with a neighbour: can they guess your three words?</li>
+</ul>
+</div>
+</section><section class="slide" id="21"><h2>For your word page</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Three adjectives</strong>, written down</li>
+<li>A <strong>mood board</strong>: 8-10 images, sources noted</li>
+<li>A <strong>style tile</strong>, then the tokens in <code>:root</code></li>
+<li>A <strong>style-guide page</strong>, with every state</li>
+<li>Check: <strong>C R A P</strong> and the squint test</li>
+</ul>
+</div>
+</section><section class="slide" id="22"><h2>References</h2>
+<div class="compact small">
+
+<ul>
+<li><strong>Process:</strong> Lynch and Horton, <a href="https://www.webstyleguide.com/wsg3/1-process/9-general-advice.html">Web Style Guide</a>, 3rd ed.</li>
+<li><strong>Style tiles:</strong> Warren, <a href="https://alistapart.com/article/style-tiles-and-how-they-work/">Style Tiles and How They Work</a> (2012) · <a href="https://styletil.es/">styletil.es</a></li>
+<li><strong>Principles:</strong> Robin Williams, <em>The Non-Designer's Design Book</em></li>
+<li><strong>Systems:</strong> Frost, <a href="https://atomicdesign.bradfrost.com/">Atomic Design</a> (2016) · <a href="https://design-system.service.gov.uk/">GOV.UK Design System</a> · <a href="https://www.designtokens.org/">Design tokens</a></li>
+<li><strong>WCAG:</strong> <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">2.4.7</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">3.3.1</a></li>
+</ul>
+</div>
+</section>
+    
+
+
+  <script src="./Adaptive Web Design. Lecture 8_files/marked.min.js.download"></script>
+  <script src="./Adaptive Web Design. Lecture 8_files/highlight.min.js.download"></script>
+  
+ <section class="slide" id="end">
+    <div class="place">
+      <h2>Thank you for your attention and participation!<br><br>
+      Questions?</h2>
+  </div>
+  </section>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="-5" aria-valuetext="Slideshow Progress: -5%"></div>
+
+  <!-- <footer class="badge">
+    <a href="http://www.cs.ubbcluj.ro/~sanda/html/feedback/">Leave a feedback</a>
+  </footer> -->
+  <script>
+    // Load the configuration file
+        fetch('config.json')
+            .then(response => response.json())
+            .then(config => {
+                // Set the title and author dynamically
+                document.body.classList.add('lang-' + (config.lang || 'en'));  // ribbon colour: en | ro | de
+                document.getElementById('presentation-title').innerText = config.title;
+                document.getElementById('presentation-author').content = config.author;
+                document.getElementById('title').innerText = config.title;
+                //document.getElementById('author').innerText = config.author;
+
+                const authorElem = document.getElementById('author');
+
+                const link = document.createElement('a');
+                link.href = config.website;
+                link.textContent = config.author;
+
+                authorElem.appendChild(link);
+                authorElem.append(", " + config.author_details);
+                
+                const slideFiles = config.slideFiles;
+                window.slidesReady = makeSlides(config.slideFiles);
+                //window.slidesReady = makeSlides(); // as above
+
+                window.slidesReady.then(() => {
+                let script = document.createElement("script");
+                script.src = "../../../../includes/js/shower.min.js";
+                document.body.appendChild(script);
+                });
+            })
+            .catch(error => console.error('Error loading configuration:', error));
+
+
+    //const slideFiles = config.slideFiles;
+
+    // const slidesContainer = document.getElementById("slides");
+    let target = document.getElementsByTagName("header")[0];
+    let currentSlideNo = 0;
+    //let slides = [];
+
+    // Fetch all slide files at once, then insert them in the order of config.json.
+    // A file that fails to load becomes a red "Missing slide" slide.
+    async function makeSlides(slideFiles) {
+      const texts = await Promise.all(slideFiles.map(file =>
+        fetch(file)
+          .then(res => {
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            return res.text();
+          })
+          .catch(e => {
+            console.error("Error loading", file, e);
+            return '## <span class="attention">Missing slide: ' + file + '</span>';
+          })
+      ));
+
+      for (let text of texts) {
+        const newSlide = document.createElement("section");
+        newSlide.className = "slide";
+        newSlide.innerHTML = marked.parse(text);
+
+        newSlide.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+
+        currentSlideNo++;
+        newSlide.id = currentSlideNo;
+
+        target.after(newSlide);
+        target = newSlide;
+      }
+    }
+ // makeSlides();
+  </script>
+
+
+
+<script src="./Adaptive Web Design. Lecture 8_files/shower.min.js.download"></script><section role="region" aria-live="assertive" aria-relevant="additions" aria-label="Slide Content: Auto-updating" class="region"></section></body></html>

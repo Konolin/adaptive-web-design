@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title id="presentation-title">Adaptive Web Design. Lecture 6</title>
+  
+  <!--<base target="_blank">--><base href="." target="_blank">
+  <meta name="author" content="Sanda-Maria AVRAM" id="presentation-author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adaptive Web Design, lecture 3: standards in practice. Semantic HTML, validators, accessibility, and how to check a page.">
+  <!-- theme: Shower "ribbon" (adjust the path to where the theme is published) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 6_files/styles.css">
+  <!-- ours: language colour, nudging, spacing -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 6_files/teaching.css">
+  <!-- code highlighting (highlight.js: html, css, js, bash ... are in the common build) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 6_files/vs.min.css">
+</head>
+
+<body class="shower list lang-en">
+
+  <header class="caption">
+    <h1 id="title">Adaptive Web Design. Lecture 6</h1>
+    <p id="author"><a href="http://www.cs.ubbcluj.ro/~sanda">Sanda-Maria AVRAM</a>, Ph.D.</p>
+  </header><section class="slide" id="1"><div class="to1top small">
+
+<h2>Overview</h2>
+<div class="to1bottom to6right">
+
+<ul>
+<li><strong>Basics:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#3">why</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#4">light and pigment</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#5">RGB</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#6">HSL</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#7">in 3D</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#8">OKLCH</a></li>
+<li><strong>Theory:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#10">history</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#11">wheel</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#12">harmonies</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#13">warm and cool</a></li>
+<li><strong>Palettes:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#15">plan</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#16">scale</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#17">roles</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#18">the university</a></li>
+<li><strong>Meaning:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#20">one word</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#21">what colours mean</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#22">cultures</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#23">neutrals</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#24">identity</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#25">brands</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#26">food</a></li>
+<li><strong>For everyone:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#28">contrast</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#29">rules</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#30">not by colour</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#31">vision</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#32">clashes</a></li>
+<li><strong>On the web:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#34">dark mode</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#35">dark palette</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#36">preferences</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#37">Try it</a></strong> · <strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#38">Your word</a></strong> · <strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/#39">References</a></strong> <!-- · Footnotes: add `?notes` to the address --></li>
+</ul>
+</div></div>
+</section><section class="slide" id="2"><h2 class="shout">Colour basics</h2>
+</section><section class="slide" id="3"><h2>Colour is information</h2>
+<div class="compact to1right">
+
+<ul>
+<li>It <strong>identifies</strong>: a brand, a state, a link</li>
+<li>It <strong>organises</strong>: groups, priority, hierarchy</li>
+<li>It sets a <strong>mood</strong></li>
+<li>It must <strong>never be the only carrier</strong>: about 1 in 12 men of Northern European descent have a colour-vision deficiency</li>
+</ul>
+</div>
+</section><section class="slide" id="4"><h2>Light adds, pigment subtracts</h2>
+<div style="text-align:center; line-height:0">
+
+<img src="./Adaptive Web Design. Lecture 6_files/mixing.webp" width="900" style="max-width:100%" alt="Two diagrams. On black, red, green and blue light overlap to make yellow, cyan, magenta and, where all three meet, white. On white, cyan, magenta and yellow pigments overlap to make blue, green, red and, where all three meet, black.">
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Screens <strong>emit</strong> light: RGB. Print <strong>reflects</strong> it: CMYK</li>
+</ul>
+</div>
+</section><section class="slide" id="5"><h2>How a screen says a colour</h2>
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-attribute">color</span>: <span class="hljs-number">#1f4976</span>;
+<span class="hljs-attribute">color</span>: <span class="hljs-built_in">rgb</span>(<span class="hljs-number">31</span> <span class="hljs-number">73</span> <span class="hljs-number">118</span>);
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Three channels, <strong>red, green, blue</strong>, each from 0 to 255</li>
+<li>In hex, <strong>two digits per channel</strong>: <code>1f</code> = 31, <code>49</code> = 73, <code>76</code> = 118</li>
+<li><code>#000</code> black · <code>#fff</code> white · equal channels = a grey</li>
+<li>Example: the university's blue, <code>#1f4976</code></li>
+</ul>
+</div>
+</section><section class="slide" id="6"><h2>Hue, saturation, lightness</h2>
+<div style="text-align:center; line-height:0">
+
+<p><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/hsl.webp" width="900" style="max-width:100%" alt="Three gradient bars. Hue runs through the colours of the rainbow from red at 0 degrees back to red at 360. Saturation runs from grey to a pure blue. Lightness runs from black through blue to white."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/hsl-dark.webp" width="900" style="max-width:100%" alt=""></p>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>People think in these three, not in red-green-blue: <code>hsl(211 58% 29%)</code> is the same blue as <code>#1f4976</code></li>
+</ul>
+</div>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="7"><h2>HSL as a solid</h2>
+<div style="display:flex; gap:1em; align-items:center">
+
+<div style="flex:none; line-height:0"><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/hslSolid.webp" width="480" height="351" alt="A 3D drawing of HSL: a vertical grey column from black at the bottom to white at the top (lightness); a ring of colours around it (hue, an angle from 0 to 360 degrees); a wedge of blue going out from the grey column to the pure blue at the ring (saturation, 0 % grey to 100 % pure)."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/hslSolid-dark.webp" width="480" height="351" alt=""></div>
+
+<div class="compact">
+
+<ul>
+<li><strong>Up, down:</strong> lightness</li>
+<li><strong>Round:</strong> hue</li>
+<li><strong>Out</strong> from the grey: saturation</li>
+<li><code>hsl(210 100% 50%)</code>: a blue, pure, half-light</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	After the classic Munsell-style drawing (<a href="https://commons.wikimedia.org/wiki/File:Munsell-system.svg" target="_blank">Wikimedia Commons</a>) · drawn for this lecture
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="8"><h2>HSL or OKLCH?</h2>
+<div class="small tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-attribute">color</span>: <span class="hljs-built_in">hsl</span>(<span class="hljs-number">211</span> <span class="hljs-number">58%</span> <span class="hljs-number">29%</span>);
+<span class="hljs-attribute">color</span>: <span class="hljs-built_in">oklch</span>(<span class="hljs-number">39.9%</span> <span class="hljs-number">0.09</span> <span class="hljs-number">252</span>);
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>In <strong>HSL</strong>, equal lightness steps are not <strong>equally bright</strong> (yellow looks lighter than blue)</li>
+<li><strong>OKLCH</strong>: lightness is <strong>perceived</strong>; chroma = strength; hue is another angle (red ≈ 29°)</li>
+<li>HSL: quick and familiar. OKLCH: even scales, predictable contrast</li>
+<li>Both are in all current browsers</li>
+</ul>
+</div>
+</section><section class="slide" id="9"><h2 class="shout">Colour theory</h2>
+</section><section class="slide" id="10"><h2>Who drew the colour wheel?</h2>
+<div style="display:flex; justify-content:center; gap:.6em; text-align:center; margin-top:.2em" class="small">
+
+<div style="width:12.5em"><img src="./Adaptive Web Design. Lecture 6_files/wheelNewton.webp" width="400" style="height:11em; width:auto; max-width:100%" alt="Newton's colour circle: a plain circle divided into seven unequal parts labelled Red, Orange, Yellow, Green, Blue, Indigo, Violet."><br><b>Newton</b>, London 1704<br>light: 7 colours</div>
+
+<div style="width:12.5em"><img src="./Adaptive Web Design. Lecture 6_files/wheelGoethe.webp" width="590" style="height:11em; width:auto; max-width:100%" alt="Goethe's hand-painted watercolour colour ring: red, orange, yellow, green, blue and violet segments with German words such as schön, edel, gut, nützlich."><br><b>Goethe</b>, Tübingen 1810<br>how colours <b>feel</b></div>
+
+<div style="width:12.5em"><img src="./Adaptive Web Design. Lecture 6_files/wheelItten.webp" width="340" style="height:11em; width:auto; max-width:100%" alt="Itten's colour wheel: three primaries in a central triangle, three secondaries around it, and a ring of twelve hues."><br><b>Itten</b>, Bauhaus, 1961<br>painters: 12 colours</div>
+
+</div>
+
+<span class="copyright bottom">
+	<i>Opticks</i> · <i>Zur Farbenlehre</i> · <i>Kunst der Farbe</i> · Images: Wikimedia Commons, public domain
+</span>
+</section><section class="slide" id="11"><h2>The colour wheel</h2>
+<div style="text-align:center; line-height:0">
+
+<p><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/wheel.webp" width="730" style="max-width:100%" alt="A ring of colours: red at the top, then yellow, green, cyan, blue and magenta around the ring, labelled with their hue angles. The warm colours, red to yellow, are on the upper right; the cool colours, green to blue to violet, are on the lower left."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/wheel-dark.webp" width="730" style="max-width:100%" alt=""></p>
+</div>
+
+<span class="copyright bottom">
+	Wheel: HSL hues (the screen's RGB)
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="12"><h2>Colour harmonies</h2>
+<div style="text-align:center; line-height:0">
+
+<p><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/harmonies.webp" width="730" style="max-width:100%" alt="Four sets of colour chips built from one blue by changing the hue, each with a small colour wheel marking where its colours sit: complementary (the blue and an orange-brown, joined by a line across the wheel), analogous (a teal, the blue and a violet-blue, close together), triadic (the blue, a magenta and a green, an equilateral triangle) and split-complementary (the blue, a red and an olive, a narrow triangle around the point opposite the blue)."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/harmonies-dark.webp" width="730" style="max-width:100%" alt=""></p>
+</div>
+
+<span class="copyright bottom">
+	Chips: base hue 211°, saturation 62 %, lightness 45 %
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="13"><h2>Warm and cool</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Warm:</strong> red, orange, yellow. <strong>Cool:</strong> green, blue, violet</li>
+<li>Relative: a bluish red is cooler than an orange red</li>
+<li>They describe the <strong>feel</strong>; the meaning depends on the <strong>context</strong></li>
+<li>Light itself works the other way: in physics, blue is the "hotter" light</li>
+</ul>
+</div>
+</section><section class="slide" id="14"><h2 class="shout">Palettes</h2>
+</section><section class="slide" id="15"><h2>A palette is a plan</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>One dominant</strong> colour: the identity</li>
+<li><strong>Neutrals:</strong> text, backgrounds, borders</li>
+<li><strong>One accent:</strong> actions and highlights, <strong>sparingly</strong></li>
+<li><strong>States:</strong> success, warning, error (plus an icon, not colour alone)</li>
+<li>Fewer colours, <strong>more consistency</strong></li>
+</ul>
+</div>
+</section><section class="slide" id="16"><h2>From one colour to a scale</h2>
+<div style="text-align:center; line-height:0">
+
+<p><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/scale.webp" width="860" style="max-width:100%" alt="Two rows of nine colour chips. The first row runs from very light to very dark blue, the same hue and saturation with lightness 95 down to 12. The second row runs from very light grey to near-black with a faint blue tint."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/scale-dark.webp" width="860" style="max-width:100%" alt=""></p>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Same hue, <strong>steps of lightness</strong>: tints (lighter) and shades (darker)</li>
+<li>Neutrals with a <strong>hint of the hue</strong> sit better with it than pure grey</li>
+</ul>
+</div>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="17"><h2>Name colours by role</h2>
+<div class="smaller tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--text</span>: <span class="hljs-number">#1d1f23</span>;
+  <span class="hljs-attr">--brand</span>: <span class="hljs-number">#1f4976</span>;
+  <span class="hljs-attr">--accent</span>: <span class="hljs-number">#f89b1c</span>;
+}
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--brand); }
+</code></pre>
+</div>
+
+<div class="tight to1right">
+
+<ul>
+<li><strong>Role</strong> names (<code>--brand</code>), not value names (<code>--blue</code>)</li>
+<li>Change one line, the <strong>whole site</strong> follows</li>
+<li>Dark mode = a second set of values (later)</li>
+</ul>
+</div>
+</section><section class="slide" id="18"><h2>A real palette: the university</h2>
+<div style="text-align:center; line-height:0">
+
+<p><img class="for-light" src="./Adaptive Web Design. Lecture 6_files/ubb.webp" width="700" style="max-width:100%" alt="Colour swatches with hex codes from the Babeș-Bolyai University identity manual: five blues from #1F4976 to #EAF0F9, five amber accents from #F89B1C to #FFEBCD, and three programme-level sets that pair navy and light blue with amber for bachelor, purple for master and grey for doctoral."><img class="for-dark" src="./Adaptive Web Design. Lecture 6_files/ubb-dark.webp" width="700" style="max-width:100%" alt=""></p>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://news.ubbcluj.ro/wp-content/uploads/2016/06/Manual-Identitate-UBB-1.pdf" target="_blank">UBB, Manual de identitate vizuală</a> (2016), pp. 12-14
+</span>
+
+<style>.for-dark{display:none}
+:root[data-theme="dark"] .in .for-light{display:none}
+:root[data-theme="dark"] .in .for-dark{display:inline}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .in .for-light{display:none}
+:root:not([data-theme="light"]) .in .for-dark{display:inline}}</style>
+</section><section class="slide" id="19"><h2 class="shout">Meaning</h2>
+</section><section class="slide" id="20"><h2>One word, two moods</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:.4em; width:19em; margin:.4em auto 0; text-align:center; font-weight:700; font-size:1.6em; line-height:2.6em">
+<div style="background:pink; color:deeppink">FEAR</div>
+<div class="next" style="background:black; color:red">FEAR</div>
+<div class="next" style="background:blue; color:lightblue">FOREST</div>
+<div class="next" style="background:green; color:lightgreen">FOREST</div>
+</div>
+
+<div class="to1right" style="margin-top:.6em">
+
+<ul>
+<li>Which one <strong>fits</strong> the word? Same letters, other colours</li>
+</ul>
+</div>
+</section><section class="slide" id="21"><h2>What colours mean</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Colour–emotion links are <strong>mostly shared</strong>: 30 nations, 4,598 people, similarity r = .88</li>
+<li>And <strong>partly local</strong>: nations that share a language or a border agree more</li>
+<li>Meaning depends on <strong>context</strong>: red = danger, stop, love, luck</li>
+<li>So <strong>test</strong> with your own audience</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://doi.org/10.1177/0956797620948810" target="_blank">Jonauskaite et al., Psychological Science, 2020</a>
+</span>
+</section><section class="slide" id="22"><h2>Same colour, other cultures</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Mourning:</strong> black in Europe and the Americas, <strong>white</strong> in traditional China</li>
+<li><strong>Red:</strong> danger, error, stop in the West; <strong>luck</strong> and <strong>weddings</strong> in China</li>
+<li>Meanings <strong>change</strong>: mourners in Japan now wear black</li>
+<li>Your visitors may come from <strong>anywhere</strong>: know them, <strong>test</strong>, don't assume</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://en.wikipedia.org/wiki/Color_in_Chinese_culture" target="_blank">Colour in Chinese culture</a> · <a href="https://en.wikipedia.org/wiki/Mofuku" target="_blank">Mofuku (Japanese mourning dress)</a>
+</span>
+</section><section class="slide" id="23"><h2>Black, white and grey</h2>
+<div class="compact to1right">
+
+<ul>
+<li>The <strong>quiet frame</strong>: most of a page is neutral</li>
+<li><strong>Contrast</strong> and <strong>hierarchy</strong> come from neutrals, not from the brand colour</li>
+<li><strong>White space</strong> is a colour of the layout: it gives rest and priority</li>
+<li>A neutral can carry a <strong>mood</strong>: tinted warm, cool, or pure</li>
+<li>Meanings of black and white <strong>vary</strong> with culture and context</li>
+</ul>
+</div>
+</section><section class="slide" id="24"><h2>Colour as identity</h2>
+<div class="tight to1right">
+
+<ul>
+<li>A colour can be recognised <strong>before the name</strong> is read</li>
+<li>A <strong>dominant colour</strong> + one <strong>accent</strong>, used <strong>consistently</strong></li>
+<li>Some colours are <strong>registered trademarks</strong>: a telecom company's magenta (T-Mobile / Deutsche Telekom)</li>
+<li>Look up the logos of three brands you know. What do they share?</li>
+</ul>
+</div>
+
+<div style="text-align:center; line-height:0; margin-top:.5em"><img src="./Adaptive Web Design. Lecture 6_files/brandGrey.webp" width="1115" style="width:30em; max-width:100%" alt="Ten logos in colour (Jaguar, Ford, Hot Wheels, Fisher-Price, Subway, Taco Bell, McDonald's, Domino's Pizza, Walmart, Vodafone) and the same ten in greyscale below: without colour most of them lose much of their character."></div>
+
+<span class="copyright bottom">
+	<a href="https://www.npr.org/2019/11/25/782723429/t-mobiles-parent-tells-small-firm-to-keep-its-hands-off-magenta" target="_blank">NPR, 2019: T-Mobile and magenta</a> · <a href="https://news.ubbcluj.ro/wp-content/uploads/2016/06/Manual-Identitate-UBB-1.pdf" target="_blank">UBB manual</a> · Logos: <a href="http://www.slideshare.net/Kuliza_Research/the-impact-of-colours-on-brand-identity-21976698" target="_blank">Kuliza, 2013</a>
+</span>
+</section><section class="slide" id="25"><h2>Brands on the colour wheel</h2>
+<div style="display:flex; gap:1em; align-items:flex-start">
+
+<div style="flex:none; width:18em; line-height:0"><img src="./Adaptive Web Design. Lecture 6_files/brandWheel.webp" width="908" style="width:100%" alt="A colour wheel ringed by about forty brand logos placed by their main colour: technology and car brands such as Dell, IBM, HP, Samsung, Ford and Nokia on the blues; food brands such as McDonald's, KFC and Coca-Cola on the reds and oranges; Starbucks, Greenpeace and Subway on the greens."></div>
+
+<div class="tight">
+
+<ul>
+<li><strong>Tech:</strong> cool blues and greys</li>
+<li><strong>Food:</strong> warm reds and yellows</li>
+<li><strong>Nature, fresh:</strong> greens</li>
+<li>Which brands <strong>break</strong> the pattern?</li>
+</ul>
+</div>
+
+</div>
+
+<span class="copyright bottom">
+	<a href="http://www.slideshare.net/Kuliza_Research/the-impact-of-colours-on-brand-identity-21976698" target="_blank">Kuliza Technologies, The impact of colours on brand identity</a>, 2013
+</span>
+</section><section class="slide" id="26"><h2>Colour and food</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Colour sets <strong>expectations</strong> of flavour; a mismatch disappoints</li>
+<li>"Blue kills appetite" is mostly a <strong>myth</strong>: the evidence is weak or mixed</li>
+<li>"Warm colours stimulate appetite": popular, <strong>not shown</strong> in the reviews read</li>
+<li>Effects depend on the food, the culture and the person</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://flavourjournal.biomedcentral.com/articles/10.1186/s13411-015-0031-3" target="_blank">Spence, Flavour, 2015</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.638703/full" target="_blank">Spence, Frontiers in Psychology, 2021</a>
+</span>
+</section><section class="slide" id="27"><h2 class="shout">Colour for everyone</h2>
+</section><section class="slide" id="28"><h2>Contrast: measure it</h2>
+<div style="text-align:center; line-height:0">
+
+<img src="./Adaptive Web Design. Lecture 6_files/contrast.webp" width="860" style="max-width:100%" alt="Six colour samples with their contrast ratios: #1F4976 on white 9.24 passes; #767676 on white 4.54 passes just; #999999 on white 2.85 fails; #F89B1C amber on white 2.17 fails; navy #0F2B4C on amber 6.60 passes; #4982C3 on white 3.99 fails for normal text and passes for large text.">
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Looks fine to you? <strong>Measure.</strong> Light grey and amber on white fail</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Ratios computed with the WCAG formula
+</span>
+</section><section class="slide" id="29"><h2>The contrast rules</h2>
+<div class="compact to1right">
+
+<ul>
+<li><strong>Text:</strong> at least <strong>4.5 : 1</strong> (<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3</a>)</li>
+<li><strong>Large text</strong> (18 pt, or 14 pt bold; about 24 px / 18.7 px): <strong>3 : 1</strong></li>
+<li><strong>Controls and graphics</strong> you need to see (borders, icons, focus): <strong>3 : 1</strong> (<a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">1.4.11</a>)</li>
+<li>No minimum for <strong>logotypes</strong> and disabled controls</li>
+<li>The ratio compares <strong>luminance</strong>, not hue</li>
+</ul>
+</div>
+</section><section class="slide" id="30"><h2>Not by colour alone</h2>
+<div style="text-align:center; line-height:0">
+
+<img src="./Adaptive Web Design. Lecture 6_files/notcolour.webp" width="860" style="max-width:100%" alt="Two form fields with an invalid email. On the left only the border turns red. On the right the border is red and there is an exclamation icon and a text message saying to enter a full address.">
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>An error shown <strong>only</strong> by a red border fails <strong>1.4.1</strong></li>
+<li>Add an <strong>icon and a message</strong>; underline links</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	WCAG 1.4.1 Use of Color
+</span>
+</section><section class="slide" id="31"><h2>Seeing colour differently</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Red-green differences are the most common: <strong>protan</strong> and <strong>deutan</strong></li>
+<li>Up to ~8 % of men (Northern European descent), under 1 % of women</li>
+<li>Blue-yellow (<strong>tritan</strong>) and no colour vision are rare</li>
+<li><strong>Test:</strong> DevTools can emulate vision deficiencies; also try greyscale</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12385717/" target="_blank">Review of colour-vision deficiency, PMC</a>
+</span>
+</section><section class="slide" id="32"><h2>Colours that fight</h2>
+<div style="text-align:center; line-height:0">
+
+<img src="./Adaptive Web Design. Lecture 6_files/vibrating.webp" width="900" style="max-width:100%" alt="Three colour pairs with their contrast ratios: red text on blue, 2.15 to 1; green text on red, 1.15 to 1; and navy text on white, 9.24 to 1. The first two look unstable at the edges.">
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li>Strong colours of <strong>equal brightness</strong> side by side look unstable and tire the eye</li>
+<li>Their contrast <strong>ratio is low</strong>, so text fails too</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Ratios computed with the WCAG formula
+</span>
+</section><section class="slide" id="33"><h2 class="shout">Colour on the web</h2>
+</section><section class="slide" id="34"><h2>Let the visitor choose</h2>
+<div class="smaller tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attribute">color-scheme</span>: light dark; }
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#1d1f23</span>, <span class="hljs-number">#e9eaed</span>);
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#ffffff</span>, <span class="hljs-number">#1d2027</span>);
+}
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li><code>color-scheme</code> tells the browser the page supports both</li>
+<li><code>light-dark()</code> picks the first or second value</li>
+<li>Also possible: <code>@media (prefers-color-scheme: dark)</code></li>
+<li>The visitor's <strong>device setting</strong> is a query, like the width</li>
+</ul>
+</div>
+</section><section class="slide" id="35"><h2>Dark is not an inversion</h2>
+<div style="text-align:center; line-height:0">
+
+<img src="./Adaptive Web Design. Lecture 6_files/darktok.webp" width="860" style="max-width:100%" alt="A light card and a dark card with the same content. Light: text 16.5 to 1, accent 9.2 to 1, muted 6.3 to 1. Dark: lighter text on a dark grey background, 13.6 to 1, a lighter and less saturated blue accent 7.6 to 1, muted 7.2 to 1.">
+
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li><strong>Dark grey</strong>, not pure black; <strong>lighter, less saturated</strong> accents</li>
+<li><strong>Recheck contrast</strong>: every pair again</li>
+</ul>
+</div>
+
+<span class="copyright bottom">
+	Material Design: Dark theme
+</span>
+</section><section class="slide" id="36"><h2>More preferences</h2>
+<div class="smaller tight to2right">
+
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-contrast</span>: more) {
+  <span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--text</span>: <span class="hljs-number">#000</span>; <span class="hljs-attr">--border</span>: <span class="hljs-number">#000</span>; }
+}
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">forced-colors</span>: active) {
+  <span class="hljs-selector-class">.badge</span> { <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid CanvasText; }
+}
+</code></pre>
+</div>
+
+<div class="compact to1right">
+
+<ul>
+<li><code>prefers-contrast</code>: the visitor asks for <strong>more</strong> (or less) contrast</li>
+<li><code>forced-colors</code>: the system <strong>overrides</strong> your colours (high-contrast modes)</li>
+<li>Don't fight it: use <strong>borders and text</strong>, not background colour alone</li>
+</ul>
+</div>
+</section><section class="slide" id="37"><h2>Try it · 5 min</h2>
+<div class="compact to1right">
+
+<ul>
+<li>Take the <strong>text</strong> and <strong>background</strong> of a page you like: measure the contrast</li>
+<li><strong>Emulate</strong> dark mode in DevTools: is it readable?</li>
+<li>Switch to <strong>greyscale</strong> (or emulate a vision deficiency): does the information survive?</li>
+<li>Find a <strong>brand's</strong> dominant colour and accent</li>
+</ul>
+</div>
+</section><section class="slide" id="38"><h2>For your word page</h2>
+<div class="compact to1right">
+
+<ul>
+<li>A <strong>dominant</strong> colour, one <strong>accent</strong>, tinted <strong>neutrals</strong></li>
+<li>Palette as <strong>custom properties</strong>, named by role</li>
+<li><strong>Every text pair ≥ 4.5 : 1</strong>; controls ≥ 3 : 1</li>
+<li><strong>Not by colour alone</strong>: icon or text with every state</li>
+<li>Dark mode (<code>light-dark()</code>) if it costs a few lines</li>
+</ul>
+</div>
+</section><section class="slide" id="39"><h2>References</h2>
+<div class="compact small">
+
+<ul>
+<li><strong>Standards:</strong> <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 1.4.3 Contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">1.4.11 Non-text contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">1.4.1 Use of colour</a></li>
+<li><strong>Research:</strong> <a href="https://biopen.bi.no/bi-xmlui/bitstream/11250/2761614/1/Jonauskaite_etal_2020_PsychScience.pdf">Jonauskaite et al. 2020, colour–emotion</a> · <a href="https://flavourjournal.biomedcentral.com/articles/10.1186/s13411-015-0031-3">Spence 2015, food colour</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.638703/full">Spence 2021, blue food</a></li>
+<li><strong>Books:</strong> Albers, <em>Interaction of Color</em> (Yale University Press) · Itten, <em>The Art of Color</em></li>
+<li><strong>CSS:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">MDN: oklch()</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark">light-dark()</a> · <a href="https://m2.material.io/design/color/dark-theme">Material Design: dark theme</a></li>
+<li><strong>Identity:</strong> <a href="https://news.ubbcluj.ro/wp-content/uploads/2016/06/Manual-Identitate-UBB-1.pdf">UBB, Manual de identitate vizuală</a> (colours pp. 12-16) · <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/6/notes/sources_colour.md">sources and checks</a></li>
+</ul>
+</div>
+</section>
+    
+
+
+  <script src="./Adaptive Web Design. Lecture 6_files/marked.min.js.download"></script>
+  <script src="./Adaptive Web Design. Lecture 6_files/highlight.min.js.download"></script>
+  
+ <section class="slide" id="end">
+    <div class="place">
+      <h2>Thank you for your attention and participation!<br><br>
+      Questions?</h2>
+  </div>
+  </section>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="-3" aria-valuetext="Slideshow Progress: -3%"></div>
+
+  <!-- <footer class="badge">
+    <a href="http://www.cs.ubbcluj.ro/~sanda/html/feedback/">Leave a feedback</a>
+  </footer> -->
+  <script>
+    // Load the configuration file
+        fetch('config.json')
+            .then(response => response.json())
+            .then(config => {
+                // Set the title and author dynamically
+                document.body.classList.add('lang-' + (config.lang || 'en'));  // ribbon colour: en | ro | de
+                document.getElementById('presentation-title').innerText = config.title;
+                document.getElementById('presentation-author').content = config.author;
+                document.getElementById('title').innerText = config.title;
+                //document.getElementById('author').innerText = config.author;
+
+                const authorElem = document.getElementById('author');
+
+                const link = document.createElement('a');
+                link.href = config.website;
+                link.textContent = config.author;
+
+                authorElem.appendChild(link);
+                authorElem.append(", " + config.author_details);
+                
+                const slideFiles = config.slideFiles;
+                window.slidesReady = makeSlides(config.slideFiles);
+                //window.slidesReady = makeSlides(); // as above
+
+                window.slidesReady.then(() => {
+                let script = document.createElement("script");
+                script.src = "../../../../includes/js/shower.min.js";
+                document.body.appendChild(script);
+                });
+            })
+            .catch(error => console.error('Error loading configuration:', error));
+
+
+    //const slideFiles = config.slideFiles;
+
+    // const slidesContainer = document.getElementById("slides");
+    let target = document.getElementsByTagName("header")[0];
+    let currentSlideNo = 0;
+    //let slides = [];
+
+    // Fetch all slide files at once, then insert them in the order of config.json.
+    // A file that fails to load becomes a red "Missing slide" slide.
+    async function makeSlides(slideFiles) {
+      const texts = await Promise.all(slideFiles.map(file =>
+        fetch(file)
+          .then(res => {
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            return res.text();
+          })
+          .catch(e => {
+            console.error("Error loading", file, e);
+            return '## <span class="attention">Missing slide: ' + file + '</span>';
+          })
+      ));
+
+      for (let text of texts) {
+        const newSlide = document.createElement("section");
+        newSlide.className = "slide";
+        newSlide.innerHTML = marked.parse(text);
+
+        newSlide.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+
+        currentSlideNo++;
+        newSlide.id = currentSlideNo;
+
+        target.after(newSlide);
+        target = newSlide;
+      }
+    }
+ // makeSlides();
+  </script>
+
+
+
+<script src="./Adaptive Web Design. Lecture 6_files/shower.min.js.download"></script><section role="region" aria-live="assertive" aria-relevant="additions" aria-label="Slide Content: Auto-updating" class="region"></section></body></html>

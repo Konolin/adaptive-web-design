@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hierarchy is not a pyramid</title>
+  <meta name="description" content="A page about hierarchy: how design shows what is important, from ancient Egypt to websites, and famous hierarchies that are not pyramids.">
+  <meta name="author" content="Catalin Mandru">
+  <meta name="theme-color" content="#1b3fe0">
+  <meta property="og:title" content="Hierarchy is not a pyramid">
+  <meta property="og:description" content="How design shows what is important, and famous hierarchies that are not pyramids.">
+  <meta property="og:type" content="website">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch (e) { /* storage is blocked: follow the system */ }</script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Hierarchy is not a pyramid",
+    "description": "A page about hierarchy: how design shows what is important, from ancient Egypt to websites, and famous hierarchies that are not pyramids.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "keywords": [
+      "hierarchy",
+      "visual hierarchy",
+      "design history",
+      "word family"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Catalin Mandru"
+    },
+    "about": {
+      "@type": "DefinedTerm",
+      "name": "hierarchy",
+      "description": "A system where people or things are put in ranks or levels, from the most important to the least important.",
+      "alternateName": [
+        "hierarchical",
+        "hierarchically",
+        "hierarchize",
+        "hierarch",
+        "ierarhie"
+      ],
+      "sameAs": [
+        "https://en.wikipedia.org/wiki/Hierarchy",
+        "https://en.wiktionary.org/wiki/hierarchy"
+      ]
+    },
+    "mentions": [
+      {
+        "@type": "Thing",
+        "name": "Visual hierarchy",
+        "sameAs": "https://en.wikipedia.org/wiki/Visual_hierarchy"
+      },
+      {
+        "@type": "Thing",
+        "name": "Hierarchical proportion",
+        "sameAs": "https://en.wikipedia.org/wiki/Hierarchical_proportion"
+      },
+      {
+        "@type": "Thing",
+        "name": "Food pyramid",
+        "sameAs": "https://en.wikipedia.org/wiki/Food_pyramid_(nutrition)"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="container">
+      <a class="brand" href="#top">Hierarchy</a>
+      <button class="theme-button" id="theme-button" type="button" hidden>Dark mode</button>
+      <nav aria-label="Parts of this page">
+        <ul>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#screen">Web</a></li>
+          <li><a href="#pictures">Shapes</a></li>
+          <li><a href="#defence">Why</a></li>
+          <li id="turn-link" hidden><a href="#turn">Play</a></li>
+          <li><a href="#voices">Voices</a></li>
+          <li><a href="#word">Word</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="band-hero" id="top" aria-labelledby="title">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6">
+            <h1 id="title">Hierarchy is not a pyramid</h1>
+            <p class="lead-text mt-4">Hierarchy means putting things in order of importance. We usually draw it as a pyramid with someone at the top. But many famous hierarchies have a different shape, and designers have a lot of other ways to show what is important.</p>
+          </div>
+          <div class="col-lg-6">
+            <svg class="dots" id="dots" viewBox="0 0 600 415" role="img" aria-label="Ten dots stacked as a pyramid. The top one is yellow.">
+              <g class="links" id="links-ladder"><path d="M220 35V379M380 35V379M220 35H380M220 121H380M220 207H380M220 293H380M220 379H380"/></g>
+              <g class="links" id="links-family"><path d="M240 70H360M300 70V150M105 150H495M105 150V350M235 150V350M365 150V350M495 150V350"/></g>
+              <g class="links" id="links-loop"><path d="M300 45A160 160 0 1 1 299.9 45Z"/></g>
+              <g class="links" id="links-tree"><path d="M300 380V50M300 280L160 190M300 280L440 190M160 190L70 85M160 190L185 60M440 190L415 60M440 190L530 85"/></g>
+              <circle class="boss" cx="300" cy="50" r="27"/>
+              <circle cx="245" cy="155" r="27"/>
+              <circle cx="355" cy="155" r="27"/>
+              <circle cx="190" cy="260" r="27"/>
+              <circle cx="300" cy="260" r="27"/>
+              <circle cx="410" cy="260" r="27"/>
+              <circle cx="135" cy="365" r="27"/>
+              <circle cx="245" cy="365" r="27"/>
+              <circle cx="355" cy="365" r="27"/>
+              <circle cx="465" cy="365" r="27"/>
+            </svg>
+            <fieldset class="shape-picker" id="shape-picker" hidden>
+              <legend>Pick a shape for the ten dots</legend>
+              <div class="shape-buttons">
+                <input class="btn-check" type="radio" name="shape" id="s-pyramid" value="pyramid" checked>
+                <label class="btn btn-line" for="s-pyramid">Pyramid</label>
+                <input class="btn-check" type="radio" name="shape" id="s-ladder" value="ladder">
+                <label class="btn btn-line" for="s-ladder">Ladder</label>
+                <input class="btn-check" type="radio" name="shape" id="s-family" value="family">
+                <label class="btn btn-line" for="s-family">Family</label>
+                <input class="btn-check" type="radio" name="shape" id="s-loop" value="loop">
+                <label class="btn btn-line" for="s-loop">Loop</label>
+                <input class="btn-check" type="radio" name="shape" id="s-tree" value="tree">
+                <label class="btn btn-line" for="s-tree">Tree</label>
+              </div>
+              <p class="shape-note" id="shape-note" role="status">The one we all know: one at the top and more in every row below.</p>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="design-title">How design shows what is important</h2>
+          <p class="lead-text">Designers had to solve this problem long before websites: how do you show people what to look at first? Here are some answers from design history.</p>
+        </div>
+        <article class="panel panel-blue">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <p class="when">Ancient Egypt<span class="tool">Size</span></p>
+              <h3>Who is the most important person here?</h3>
+              <p>This painting is from the tomb of Nebamun, an Egyptian official who lived around 1350 BC. You don&rsquo;t need to know the story to see who is important. Nebamun is huge. His wife is much smaller than him, and their daughter sits between his legs.</p>
+              <p>In Egyptian art, the size of a person shows how important they are. Gods and the pharaoh are usually the biggest, and servants and animals are the smallest.</p>
+              <p class="source">Sources: <a href="https://courses.lumenlearning.com/suny-ncc-zeliart/chapter/new-kingdom-paintings-from-the-tomb-chapel-of-nebamun/">Lumen Learning on Nebamun</a>, <a href="https://courses.lumenlearning.com/suny-worldhistory/chapter/ancient-egyptian-art/">on Egyptian art</a></p>
+            </div>
+            <div class="col-lg-6">
+              <figure class="photo">
+                <picture>
+                  <source media="(max-width: 575px)" type="image/avif" srcset="img/nebamun-crop-400.avif 400w, img/nebamun-crop-800.avif 800w" sizes="80vw" width="800" height="1056">
+                  <source media="(max-width: 575px)" type="image/jpeg" srcset="img/nebamun-crop-400.jpg 400w, img/nebamun-crop-800.jpg 800w" sizes="80vw" width="800" height="1056">
+                  <source type="image/avif" srcset="img/nebamun-600.avif 600w, img/nebamun-1200.avif 1200w" sizes="(min-width: 992px) 42vw, 80vw">
+                  <img src="img/nebamun-600.jpg" srcset="img/nebamun-600.jpg 600w, img/nebamun-1200.jpg 1200w" sizes="(min-width: 992px) 42vw, 80vw" width="1200" height="1022" loading="lazy" alt="Egyptian wall painting. Nebamun stands on a boat and hunts birds. He is almost as tall as the picture. His wife stands behind him and is much smaller. Their daughter is the smallest and sits between his legs.">
+                </picture>
+                <figcaption>Tomb of Nebamun, now in the British Museum. Public domain, <a href="https://commons.wikimedia.org/wiki/File:Tomb_of_Nebamun.jpg">Wikimedia Commons</a>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <ol class="row g-4 stories mt-0">
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="A page with a large red letter, a red heading and rows of small black text."><rect class="paper" x="62" y="4" width="176" height="167"/><rect class="r" x="80" y="20" width="140" height="16"/><rect class="r" x="80" y="46" width="42" height="42"/><rect class="i" x="130" y="48" width="90" height="6"/><rect class="i" x="130" y="62" width="90" height="6"/><rect class="i" x="130" y="76" width="90" height="6"/><rect class="i" x="80" y="98" width="140" height="6"/><rect class="i" x="80" y="112" width="140" height="6"/><rect class="i" x="80" y="126" width="140" height="6"/><rect class="i" x="80" y="140" width="90" height="6"/></svg>
+              <p class="when">Middle Ages<span class="tool">Letters and colour</span></p>
+              <h3>Headings before computers</h3>
+              <p>Medieval books had something like h1, h2 and h3. In Carolingian manuscripts, the main headings had the most special kind of letters, and it went down step by step to the normal text. Scribes also used red ink for headings.</p>
+              <p class="source">Sources: <a href="https://hmmlschool.org/lexicon/14585/">Hill Museum &amp; Manuscript Library</a>, <a href="https://en.wikipedia.org/wiki/Rubrication">Wikipedia on rubrication</a></p>
+            </article>
+          </li>
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="A pyramid standing on its tip. The wide top says who, what, where and when. The middle says details. The tip says the rest."><path class="b" d="M5 5H295L260 60H40Z"/><path class="b" d="M44 66H256L222 118H78Z"/><path class="b" d="M82 124H218L190 170H110Z"/><g class="on-dark"><text x="150" y="38">who, what, where, when</text><text x="150" y="98">details</text><text x="150" y="152">the rest</text></g></svg>
+              <p class="when">Newspapers<span class="tool">Position</span></p>
+              <h3>The upside-down pyramid</h3>
+              <p>Journalists put the most important facts first and the small details last. If the text is too long, you can cut it from the bottom. It&rsquo;s called the inverted pyramid. Historians don&rsquo;t agree on when it started.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)">Wikipedia on the inverted pyramid</a></p>
+            </article>
+          </li>
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="Two pages. On the first, every line is centred and looks alike. On the second, a thick red line stands on the left and small text stands lower down."><rect class="paper" x="20" y="4" width="120" height="167"/><rect class="paper" x="160" y="4" width="120" height="167"/><rect class="i" x="45" y="30" width="70" height="8"/><rect class="i" x="35" y="46" width="90" height="8"/><rect class="i" x="55" y="62" width="50" height="8"/><rect class="i" x="50" y="98" width="60" height="8"/><rect class="i" x="40" y="114" width="80" height="8"/><rect class="i" x="60" y="130" width="40" height="8"/><rect class="r" x="172" y="20" width="92" height="22"/><rect class="r" x="172" y="48" width="60" height="22"/><rect class="i" x="212" y="112" width="54" height="5"/><rect class="i" x="212" y="123" width="54" height="5"/><rect class="i" x="212" y="134" width="54" height="5"/><rect class="i" x="212" y="145" width="32" height="5"/></svg>
+              <p class="when">1928<span class="tool">Layout</span></p>
+              <h3>Not everything in the centre</h3>
+              <p>In his book The New Typography, Jan Tschichold criticised pages where every line is centred only because it looks nice. He wanted the size, the weight and the layout of the text to show what is important.</p>
+              <p class="source">Source: <a href="https://openlab.citytech.cuny.edu/langecomd3504fa2019/files/2018/10/Tschichold_NewTypo.pdf">Tschichold, texts from 1928 and 1930 (PDF)</a></p>
+            </article>
+          </li>
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="The numbers 45, 55, 65 and 75, each one bolder than the one before."><g class="weights"><text x="40" y="105" style="font-weight:300">45</text><text x="112" y="105" style="font-weight:450">55</text><text x="186" y="105" style="font-weight:700">65</text><text x="260" y="105" style="font-weight:900">75</text></g><path class="line" d="M10 135H278"/><path class="t" d="M276 126L292 135L276 144Z"/></svg>
+              <p class="when">1957<span class="tool">Weight</span></p>
+              <h3>A font family with numbers</h3>
+              <p>Adrian Frutiger designed Univers with many weights and widths that fit together. He used numbers instead of names, and the first number tells you how bold it is. So you can make a whole hierarchy with only one font.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Univers">Wikipedia on Univers</a></p>
+            </article>
+          </li>
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="Three road signs: a large blue one for motorways, a green one for primary routes and a white one for other roads."><rect class="b" x="5" y="4" width="290" height="58"/><rect class="g" x="5" y="70" width="230" height="50"/><rect class="paper" x="6" y="129" width="170" height="41"/><g class="signs"><text class="w" x="20" y="41" style="font-size:24px">Motorway</text><text class="w" x="20" y="102" style="font-size:20px">Primary route</text><text class="ink" x="20" y="155" style="font-size:16px">Other road</text></g></svg>
+              <p class="when">1957&ndash;1967<span class="tool">Colour</span></p>
+              <h3>Roads have ranks too</h3>
+              <p>Jock Kinneir and Margaret Calvert designed new signs for British roads. The colour tells you what kind of road it is: blue for motorways, green for primary routes and white for the other ones.</p>
+              <p class="source">Source: <a href="https://eyemagazine.com/feature/article/a-design-to-sign-roads-by">Eye magazine</a></p>
+            </article>
+          </li>
+          <li class="col-md-6 col-lg-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 300 175" role="img" aria-label="Six bars from h1 to h6. Each one is shorter than the one before."><g class="signs"><rect class="b" x="0" y="2" width="300" height="26"/><text class="w" x="10" y="22.0" style="font-size:20px">h1</text><rect class="b" x="0" y="36.4" width="262" height="24"/><text class="w" x="10" y="54.7" style="font-size:18px">h2</text><rect class="b" x="0" y="68.8" width="226" height="22"/><text class="w" x="10" y="85.6" style="font-size:16.5px">h3</text><rect class="b" x="0" y="99.19999999999999" width="190" height="20"/><text class="w" x="10" y="114.6" style="font-size:15.5px">h4</text><rect class="b" x="0" y="127.6" width="154" height="19"/><text class="w" x="10" y="142.2" style="font-size:14.5px">h5</text><rect class="b" x="0" y="155.0" width="118" height="18"/><text class="w" x="10" y="168.7" style="font-size:13.5px">h6</text></g></svg>
+              <p class="when">1992<span class="tool">Levels</span></p>
+              <h3>Headings on the web</h3>
+              <p>A list of HTML tags from 1992 already has six levels of headings, from h1 to h6. People who use a screen reader can move through a page with them, so it is better not to skip a level.</p>
+              <p class="source">Sources: <a href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/MarkUp/Tags.html">HTML tags, 1992</a>, <a href="https://www.w3.org/WAI/tutorials/page-structure/headings/">W3C on headings</a></p>
+            </article>
+          </li>
+        </ol>
+        <div class="box poster-lab" id="poster-lab" hidden>
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-6">
+              <h3>Fix this poster</h3>
+              <p>All the information is here, but nothing stands out. Turn on the tools one by one and see what changes.</p>
+              <fieldset id="poster-tools">
+                <legend>Tools</legend>
+                <div class="shape-buttons">
+                <input class="btn-check" type="checkbox" id="p-size" value="size">
+                <label class="btn btn-line" for="p-size">Size</label>
+                <input class="btn-check" type="checkbox" id="p-weight" value="weight">
+                <label class="btn btn-line" for="p-weight">Weight</label>
+                <input class="btn-check" type="checkbox" id="p-colour" value="colour">
+                <label class="btn btn-line" for="p-colour">Colour</label>
+                <input class="btn-check" type="checkbox" id="p-space" value="space">
+                <label class="btn btn-line" for="p-space">Space</label>
+                <input class="btn-check" type="checkbox" id="p-position" value="position">
+                <label class="btn btn-line" for="p-position">Position</label>
+                </div>
+              </fieldset>
+              <p class="poster-note" id="poster-note" role="status"></p>
+            </div>
+            <div class="col-lg-6">
+              <div class="poster" id="poster">
+                <p class="p-small">Bring a blanket. If it rains, we will do it next week.</p>
+                <p class="p-free">Free entry</p>
+                <p class="p-title">Open-air cinema</p>
+                <p class="p-time">Friday, 20:00, in the park</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="screen" aria-labelledby="screen-title">
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="screen-title">Hierarchy on a website</h2>
+          <p class="lead-text">Every web page has a hierarchy too. Some things are bigger or come first, so we notice them first.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="box">
+              <h3>The squint test</h3>
+              <p>Half close your eyes and look at a page. The things you can still see are the ones that stand out the most. <a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/">Designers learn this in school.</a></p>
+              <button class="btn btn-solid squint-start" id="squint-start" type="button" hidden>Blur this page</button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="box">
+              <h3>Small screens</h3>
+              <p>On a big screen you can put things next to each other. On a phone there is usually only one column, so something has to be first.</p>
+              <p>So when you make a page for phones, you have to decide what is most important.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pictures" aria-labelledby="pictures-title">
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="pictures-title">They are not always pyramids</h2>
+          <p class="lead-text">You have probably heard of some of these hierarchies. But they don&rsquo;t always look the way we imagine.</p>
+        </div>
+
+        <article class="panel panel-yellow">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h3>The food pyramid was turned upside down</h3>
+              <p>In the US food pyramid from 1992, bread and pasta were at the bottom, and you were supposed to eat the most of them. Sweets and fats were at the top, because you should eat only a little. So here, being at the top was not a good thing.</p>
+              <p>In 2011 the pyramid was replaced by a plate. In January 2026 it came back, but upside down. Now protein, dairy, fruit and vegetables are at the top, and whole grains are at the bottom.</p>
+              <p class="source">Sources: <a href="https://en.wikipedia.org/wiki/Food_pyramid_(nutrition)">Wikipedia</a>, <a href="https://www.foodnavigator.com/Article/2026/01/20/us-dietary-guidelines-sideline-myplate-causing-concern/">FoodNavigator</a></p>
+            </div>
+            <div class="col-lg-6">
+              <div class="pair pair-text">
+                <figure>
+                  <svg viewBox="0 0 200 190" role="img" aria-label="A pyramid with four layers. From top to bottom: sweets and fats, meat and dairy, fruit and vegetables, bread and pasta."><path class="fill" d="M98 10H102L124 50H76ZM74 54H126L148 94H52ZM50 98H150L171 138H29ZM27 142H173L195 182H5Z"/><g class="label"><text class="out" x="128" y="32">sweets</text><text x="100" y="73">meat,</text><text x="100" y="88">dairy</text><text x="100" y="123">fruit, veg</text><text x="100" y="167">bread, pasta</text></g></svg>
+                  <figcaption>1992</figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="0 0 200 190" role="img" aria-label="An upside-down pyramid. At the wide top: protein, dairy, fruit and vegetables. At the bottom: whole grains."><path class="fill" d="M3 18H197L149 106H51ZM49 110H151L112 182H88Z"/><g class="label"><text x="100" y="54">protein, dairy,</text><text x="100" y="74">fruit, veg</text><text x="100" y="138">grains</text></g></svg>
+                  <figcaption>2026</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-green">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h3>The alpha wolf is just a parent</h3>
+              <p>The idea of an alpha wolf who fights to become the leader comes from studies of wolves in captivity. They were adult wolves that didn&rsquo;t know each other and had to live together. In the wild, most packs are just families, and the two parents lead them.</p>
+              <p>L. David Mech helped make the word &ldquo;alpha&rdquo; popular with a book from 1970. Now he says himself that this part of the book is outdated.</p>
+              <p class="source">Sources: <a href="https://www.scientificamerican.com/article/is-the-alpha-wolf-idea-a-myth/">Scientific American</a>, <a href="https://davemech.org/wolf-news-and-information/">L. David Mech</a></p>
+            </div>
+            <div class="col-lg-6">
+              <div class="pair">
+                <figure>
+                  <svg viewBox="0 0 200 200" role="img" aria-label="Five dots in one vertical line, from large to small."><path class="line" d="M100 30V185"/><g class="fill"><circle cx="100" cy="30" r="24"/><circle cx="100" cy="81" r="18"/><circle cx="100" cy="123" r="14"/><circle cx="100" cy="157" r="11"/><circle cx="100" cy="185" r="8"/></g></svg>
+                  <figcaption>What we draw</figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="0 0 200 200" role="img" aria-label="A family tree: two large dots joined together, with four smaller dots below."><path class="line" d="M65 50H135M100 50V105M25 105H175M25 105V150M75 105V150M125 105V150M175 105V150"/><g class="fill"><circle cx="65" cy="50" r="24"/><circle cx="135" cy="50" r="24"/><circle cx="25" cy="155" r="14"/><circle cx="75" cy="155" r="14"/><circle cx="125" cy="155" r="14"/><circle cx="175" cy="155" r="14"/></g></svg>
+                  <figcaption>What it is in the wild</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-red">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h3>Hens can peck in a circle</h3>
+              <p>A pecking order sounds like a simple line from first to last. But Thorleif Schjelderup-Ebbe, the zoologist who first described it, also saw triangles. The first hen pecks the second, the second pecks the third, and the third pecks the first.</p>
+              <p>It works like rock, paper, scissors: everyone can beat someone, so nobody is really first.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Thorleif_Schjelderup-Ebbe">Wikipedia on Schjelderup-Ebbe</a></p>
+            </div>
+            <div class="col-lg-6">
+              <div class="pair">
+                <figure>
+                  <svg viewBox="0 0 200 200" role="img" aria-label="Three dots in a vertical line, with arrows pointing down."><path class="line" d="M100 50V72M100 118V140"/><path class="tip" d="M91 68H109L100 82ZM91 136H109L100 150Z"/><g class="fill"><circle cx="100" cy="30" r="20"/><circle cx="100" cy="102" r="20"/><circle cx="100" cy="172" r="20"/></g></svg>
+                  <figcaption>What we draw</figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="0 0 200 200" role="img" aria-label="Three dots in a triangle, with arrows leading round in a circle."><path class="line" d="M114 59L142 121M130 155H78M58 126L84 66"/><path class="tip" d="M133 122L151 114L149 137ZM82 146V164L64 155ZM76 62L93 69L92 48Z"/><g class="fill"><circle cx="100" cy="35" r="22"/><circle cx="156" cy="155" r="22"/><circle cx="44" cy="155" r="22"/></g></svg>
+                  <figcaption>What can happen</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="more-title">More hierarchies</h3>
+        <ul class="row g-4 stories">
+          <li class="col-md-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 200 120" role="img" aria-label="A podium with the first place in the middle, the second place on the left and the third place on the right."><rect class="t" x="10" y="55" width="58" height="60"/><rect class="y" x="71" y="25" width="58" height="90"/><rect class="t" x="132" y="75" width="58" height="40"/><g class="places"><text class="page" x="39" y="93">2</text><text class="ink" x="100" y="80">1</text><text class="page" x="161" y="103">3</text></g></svg>
+              <h4>The podium</h4>
+              <p>In sports, the winner stands in the middle and not at the end of a line. Podiums like this were first used in 1930, at the British Empire Games.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Podium">Wikipedia</a></p>
+            </article>
+          </li>
+          <li class="col-md-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 200 120" role="img" aria-label="Cards in a row. The ace stands both after the king and before the two."><g class="places"><rect class="y" x="4" y="35" width="36" height="50"/><text class="ink" x="22" y="68">A</text><rect class="paper" x="43" y="35" width="36" height="50"/><text class="ink" x="61" y="68">2</text><rect class="paper" x="82" y="35" width="36" height="50"/><text class="ink" x="100" y="68">3</text><rect class="paper" x="121" y="35" width="36" height="50"/><text class="ink" x="139" y="68">K</text><rect class="y" x="160" y="35" width="36" height="50"/><text class="ink" x="178" y="68">A</text></g></svg>
+              <h4>The ace</h4>
+              <p>In old card games the ace was a one, so it had a low value. In many games today it is the highest card.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Ace">Wikipedia</a></p>
+            </article>
+          </li>
+          <li class="col-md-4">
+            <article class="box story">
+              <svg class="mini" viewBox="0 0 200 120" role="img" aria-label="Four doll shapes, one inside the other."><path class="r" d="M100 5C125 5 127 31 123 44C144 62 140 104 127 115H73C60 104 56 62 77 44C73 31 75 5 100 5Z"/><path class="y" d="M100 33C119 33 120 53 117 62C133 76 130 107 120 115H80C70 107 67 76 83 62C80 53 81 33 100 33Z"/><path class="b" d="M100 59C113 59 114 73 112 79C122 88 120 110 114 115H86C80 110 78 88 88 79C86 73 87 59 100 59Z"/><path class="paper" d="M100 84C107 84 108 91 107 95C113 100 111 112 108 115H92C89 112 87 100 93 95C92 91 93 84 100 84Z"/></svg>
+              <h4>Russian dolls</h4>
+              <p>Here nobody is above anybody. Each doll is inside a bigger one. The first Russian set was made in the 1890s and had eight dolls.</p>
+              <p class="source">Source: <a href="https://en.wikipedia.org/wiki/Matryoshka_doll">Wikipedia</a></p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-ink" id="defence" aria-labelledby="defence-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-6">
+            <h2 id="defence-title">Why hierarchy is still useful</h2>
+            <p class="lead-text mt-3">In 2002, Google tried to work without engineering managers. The founders wanted ideas to move faster, like at university. It didn&rsquo;t last long.</p>
+            <p>Too many people went directly to Larry Page, one of the founders, with questions about expenses and problems between colleagues. So the managers came back.</p>
+            <p>In a company, hierarchy is not only about who is the boss. It also tells you who to ask.</p>
+            <p class="source">Source: <a href="https://hbr.org/2013/12/how-google-sold-its-engineers-on-management">Harvard Business Review, 2013</a></p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="box">
+              <svg class="net" viewBox="0 0 200 200" role="img" aria-label="Ten dots in a circle. Every dot has a line to every other dot."><path d="M100 18L148 34M100 18L178 75M100 18L178 125M100 18L148 166M100 18L100 182M100 18L52 166M100 18L22 125M100 18L22 75M100 18L52 34M148 34L178 75M148 34L178 125M148 34L148 166M148 34L100 182M148 34L52 166M148 34L22 125M148 34L22 75M148 34L52 34M178 75L178 125M178 75L148 166M178 75L100 182M178 75L52 166M178 75L22 125M178 75L22 75M178 75L52 34M178 125L148 166M178 125L100 182M178 125L52 166M178 125L22 125M178 125L22 75M178 125L52 34M148 166L100 182M148 166L52 166M148 166L22 125M148 166L22 75M148 166L52 34M100 182L52 166M100 182L22 125M100 182L22 75M100 182L52 34M52 166L22 125M52 166L22 75M52 166L52 34M22 125L22 75M22 125L52 34M22 75L52 34"/><circle cx="100" cy="18" r="11"/><circle cx="148" cy="34" r="11"/><circle cx="178" cy="75" r="11"/><circle cx="178" cy="125" r="11"/><circle cx="148" cy="166" r="11"/><circle cx="100" cy="182" r="11"/><circle cx="52" cy="166" r="11"/><circle cx="22" cy="125" r="11"/><circle cx="22" cy="75" r="11"/><circle cx="52" cy="34" r="11"/></svg>
+              <h3><span class="big-number">45</span> connections</h3>
+              <p>Ten people without teams, where everybody talks to everybody.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="box">
+              <svg class="net" viewBox="0 0 200 200" role="img" aria-label="Ten dots in three levels: one at the top, three in the middle, and two under each of those three."><path d="M100 32L36 98M36 98L20 164M36 98L52 164M100 32L100 98M100 98L84 164M100 98L116 164M100 32L164 98M164 98L148 164M164 98L180 164"/><circle cx="100" cy="32" r="11"/><circle cx="36" cy="98" r="11"/><circle cx="100" cy="98" r="11"/><circle cx="164" cy="98" r="11"/><circle cx="20" cy="164" r="11"/><circle cx="52" cy="164" r="11"/><circle cx="84" cy="164" r="11"/><circle cx="116" cy="164" r="11"/><circle cx="148" cy="164" r="11"/><circle cx="180" cy="164" r="11"/></svg>
+              <h3><span class="big-number">9</span> connections</h3>
+              <p>The same ten people in three small teams, where everybody knows who to ask.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-yellow" id="turn" aria-labelledby="turn-title" hidden>
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="turn-title">Your turn</h2>
+          <p class="lead-text">Make your own hierarchy, and then try the small quiz about shapes.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="box">
+              <h3>What is most important to you?</h3>
+              <form class="add-form" id="my-form" autocomplete="off">
+                <label for="my-input">Add something that is important to you</label>
+                <input id="my-input" type="text" maxlength="24">
+                <button class="btn btn-solid" type="submit">Add</button>
+              </form>
+              <ol class="ranking my-list" id="my-list"></ol>
+              <p class="my-note" id="my-note" role="status"></p>
+              <button class="btn btn-line" id="my-reset" type="button">Start over</button>
+              <p class="mt-3 small-print">Your list is saved only in your browser.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="box">
+              <h3>What shape is it?</h3>
+              <p class="quiz-count" id="quiz-count"></p>
+              <p class="quiz-question" id="quiz-question" tabindex="-1"></p>
+              <div class="quiz-answers" id="quiz-answers" role="group" aria-labelledby="quiz-question"></div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+              <button class="btn btn-solid" id="quiz-next" type="button" hidden>Next question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-grey" id="voices" aria-labelledby="voices-title">
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="voices-title">What it means to me</h2>
+          <p class="lead-text">For me, hierarchy means that things have an order of importance. It doesn&rsquo;t have to look like a pyramid.</p>
+        </div>
+        <h3 class="mb-2">What my friends said</h3>
+        <p class="mb-4">I asked two friends the same three questions. These are their answers.</p>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="box">
+              <h4>What is the first thing you think of when you hear the word &ldquo;hierarchy&rdquo;?</h4>
+              <figure class="voice">
+                <blockquote><p>Who gets to say no. Everybody can have an idea, but only some people can stop one.</p></blockquote>
+                <figcaption>A political science student</figcaption>
+              </figure>
+              <figure class="voice">
+                <blockquote><p>Ranks: bronze, silver, gold.</p></blockquote>
+                <figcaption>A student who plays a lot of online games</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="box">
+              <h4>If you had to draw a hierarchy on a napkin, what would you draw?</h4>
+              <figure class="voice">
+                <blockquote><p>A pyramid, because that&rsquo;s what every textbook does. Then I&rsquo;d add arrows going up from the bottom, because the people at the top need the others to keep agreeing.</p></blockquote>
+                <figcaption>A political science student</figcaption>
+              </figure>
+              <figure class="voice">
+                <blockquote><p>Probably a family tree, with the oldest members at the top.</p></blockquote>
+                <figcaption>A student who plays a lot of online games</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="box">
+              <h4>Where did you last notice a hierarchy: at work, at home, among friends, in a game?</h4>
+              <figure class="voice">
+                <blockquote><p>In a seminar. We were sitting in a circle, so everyone was supposed to be equal, but we all looked at the professor before we spoke.</p></blockquote>
+                <figcaption>A political science student</figcaption>
+              </figure>
+              <figure class="voice">
+                <blockquote><p>In a game. The ranking system makes it clear who is above whom.</p></blockquote>
+                <figcaption>A student who plays a lot of online games</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="word" aria-labelledby="word-title">
+      <div class="container">
+        <div class="band-intro">
+          <h2 id="word-title">About the word</h2>
+          <p class="lead-text">A hierarchy is a system where people or things are put in ranks or levels, from the most important to the least important.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="box">
+              <h3>Meanings</h3>
+              <ul class="plain">
+                <li>people in ranks, like in a company or in the army</li>
+                <li>things in levels, like folders or headings</li>
+                <li>the leaders of a church</li>
+                <li>the ranks of angels, which is the oldest meaning in English</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="box">
+              <h3>Origin</h3>
+              <p>It comes from two Greek words: <i lang="grc-Latn">hieros</i>, holy, and <i lang="grc-Latn">archos</i>, ruler. It has been used in English since the 14th century.</p>
+              <p>Monarchy, oligarchy and anarchy have the same ending.</p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="box">
+              <h3>In other languages</h3>
+              <dl class="facts">
+                <dt>Romanian</dt><dd><i lang="ro">ierarhie</i></dd>
+                <dt>German</dt><dd><i lang="de">Rangordnung</i>, from the words for rank and order</dd>
+                <dt>Arabic</dt><dd><i lang="ar-Latn">haramiyya</i>, from <i lang="ar-Latn">haram</i>, which means pyramid. So here it is a pyramid after all!</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="box family">
+          <h3>The word family</h3>
+          <p>One word can become many. Change the ending or the beginning, and it does a different job.</p>
+          <ul class="forms">
+            <li>
+              <p class="form">hierarch<span class="ending">y</span></p>
+              <p class="kind">noun</p>
+              <p>An order with ranks or levels. <q>My folders have a clear hierarchy.</q></p>
+            </li>
+            <li>
+              <p class="form">hierarch<span class="ending">ical</span></p>
+              <p class="kind">adjective</p>
+              <p>Arranged in ranks or levels. <q>The army is very hierarchical.</q></p>
+            </li>
+            <li>
+              <p class="form">hierarch<span class="ending">ically</span></p>
+              <p class="kind">adverb</p>
+              <p>In the order of a hierarchy. <q>The menu is organised hierarchically.</q></p>
+            </li>
+            <li>
+              <p class="form">hierarch<span class="ending">ize</span></p>
+              <p class="kind">verb</p>
+              <p>To put things in a hierarchy. <q>I hierarchize my tasks before an exam.</q></p>
+            </li>
+            <li>
+              <p class="form">hierarch</p>
+              <p class="kind">noun</p>
+              <p>A high religious leader. <q>A bishop is a hierarch.</q></p>
+            </li>
+            <li>
+              <p class="form"><span class="ending">non</span>hierarchical</p>
+              <p class="kind">adjective</p>
+              <p>Where everybody has the same authority. <q>Our group of friends is nonhierarchical.</q></p>
+            </li>
+          </ul>
+          <p class="romanian">In Romanian: <i lang="ro">ierarhie</i> (hierarchy), <i lang="ro">ierarhic</i> (hierarchical), <i lang="ro">a ierarhiza</i> (to put in a hierarchy), <i lang="ro">ierarh</i> (hierarch).</p>
+        </div>
+        <p class="source">Sources: <a href="https://www.merriam-webster.com/dictionary/hierarchy">Merriam-Webster</a>, <a href="https://dictionary.cambridge.org/dictionary/english/hierarchical">Cambridge Dictionary</a>, <a href="https://en.wiktionary.org/wiki/hierarchy">Wiktionary</a>, <a href="https://dexonline.ro/definitie/ierarhie">dexonline</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <h2 class="h4">About this page</h2>
+          <p class="mt-2">Made by Catalin Mandru for Adaptive Web Design, Babe&#537;-Bolyai University, 2026&ndash;2027.</p>
+          <p><a href="#top">Back to the top</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="squint-bar" id="squint-bar" role="region" aria-label="Squint test" hidden>
+    <p>Scroll down. What can you still see?</p>
+    <button class="btn" id="squint-stop" type="button">Stop squinting</button>
+  </div>
+</body>
+</html>

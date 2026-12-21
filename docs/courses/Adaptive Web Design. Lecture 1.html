@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title id="presentation-title">Adaptive Web Design. Lecture 1</title>
+  
+  <!--<base target="_blank">--><base href="." target="_blank">
+  <meta name="author" content="Sanda-Maria AVRAM" id="presentation-author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- theme: Shower "ribbon" (adjust the path to where the theme is published) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 1_files/styles.css">
+  <!-- ours: language colour, nudging, spacing -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 1_files/teaching.css">
+  <!-- code highlighting (highlight.js: html, css, js, bash ... are in the common build) -->
+  <link rel="stylesheet" href="./Adaptive Web Design. Lecture 1_files/vs.min.css">
+</head>
+
+<body class="shower list lang-en">
+
+  <header class="caption">
+    <h1 id="title">Adaptive Web Design. Lecture 1</h1>
+    <p id="author"><a href="http://www.cs.ubbcluj.ro/~sanda">Sanda-Maria AVRAM</a>, Ph.D.</p>
+  </header><section class="slide" id="1"><div class="to1top small">
+
+<h2>Overview</h2>
+<div class="to1bottom to6right">
+
+<ul>
+<li><strong>Intro:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#2">welcome</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#3">who we are</a></li>
+<li><strong>The idea:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#6">big picture</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#7">one page, many visitors</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#8">what is AWD</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#9">three kinds</a><ul>
+<li><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#10">what we adapt to</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#11">principles</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#12">example</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#13">toolbox</a></li>
+</ul>
+</li>
+<li><strong>The course:</strong> <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#15">lectures</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#16">seminars</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#17">assessment</a>, <a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#18">references</a></li>
+<li><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/subject/AWD/1/#19">The first assignment</a></strong></li>
+</ul>
+</div></div>
+</section><section class="slide" id="2"><h2>Welcome to Adaptive Web Design</h2>
+<div class="to2right to3bottom">
+
+<ul>
+<li>Optional course, master's year 2, English — <strong>MME8120</strong></li>
+<li>Lecture + seminar: <strong>Sanda-Maria AVRAM</strong>, <a href="mailto:sanda.avram@ubbcluj.ro">sanda.avram@ubbcluj.ro</a></li>
+<li>Everything (links, messages): <strong>MS Teams</strong></li>
+</ul>
+<!-- - Slides: course webpage -->
+
+</div>
+</section><section class="slide" id="3"><h2>Let’s get to know each other</h2>
+<h3>Who am I?</h3>
+<table>
+<thead>
+<tr>
+<th align="center"></th>
+<th align="center"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong><a href="https://www.cs.ubbcluj.ro/~sanda/about/">background</a></strong></td>
+<td align="center"><img src="./Adaptive Web Design. Lecture 1_files/Papiu_logo_small.png" alt="Papiu"> <img src="./Adaptive Web Design. Lecture 1_files/UBB_logo_small.png" alt="UBB"> <img src="./Adaptive Web Design. Lecture 1_files/DCU_logo_small.png" alt="DCU"></td>
+</tr>
+<tr>
+<td align="center"><strong><a href="https://www.cs.ubbcluj.ro/~sanda/teaching/myApproach/">teaching</a></strong></td>
+<td align="center"><img src="./Adaptive Web Design. Lecture 1_files/UBB_logo_small.png" alt="UBB"> <img src="./Adaptive Web Design. Lecture 1_files/DCU_logo_small.png" alt="DCU"></td>
+</tr>
+<tr>
+<td align="center"><strong><a href="https://www.cs.ubbcluj.ro/~sanda/research/current/">research interests</a></strong></td>
+<td align="center">textual fingerprints for authorship attribution</td>
+</tr>
+</tbody></table>
+</section><section class="slide" id="4"><h2>Let’s Get to Know Each Other</h2>
+<h3>Who you are — names, interests, expectations</h3>
+<!-- fill in the numbers on the day; 2025 had 64 students -->
+
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"></th>
+<th align="center">group</th>
+<th align="right">students</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">ro: Baze de date</td>
+<td align="center">BD</td>
+<td align="center">253</td>
+<td align="right">25</td>
+</tr>
+<tr>
+<td align="left">de: Fortgeschrittene Informationssysteme</td>
+<td align="center">SIA</td>
+<td align="center">251</td>
+<td align="right">24</td>
+</tr>
+<tr>
+<td align="left">en: ERASMUS</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="right">…</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="right"><strong>49</strong></td>
+</tr>
+</tbody></table>
+<!-- Names, interests, expectations? -->
+
+<!-- | ro: Sisteme distribuite în Internet | SD | 254 | … |
+| en: Software engineering | IS | 258 | … | --></section><section class="slide" id="5"><h2 class="shout">The idea</h2>
+</section><section class="slide" id="6"><h2>What web design covers</h2>
+<div style="display:flex; align-items:center; gap:36px; padding-left:36px">
+
+<img src="./Adaptive Web Design. Lecture 1_files/webDesignMap.png" height="330" alt="A mind map with Web Design in the centre and branches for content (multimedia: sound, video, images), layout, accessibility (motor and visual impairment, blindness, colour blindness), visual (fonts, colours, contrast), technologies (HTML, CSS, JavaScript) and internationalization (language, symbols).">
+
+<div class="tight">
+
+<ul>
+<li>Content · layout · visuals · technologies · accessibility · language</li>
+<li><strong>Adaptive:</strong> every branch can change <strong>for each visitor</strong></li>
+</ul>
+</div>
+
+</div>
+</section><section class="slide" id="7"><h2>One page, many visitors</h2>
+<ul>
+<li>The same page, five visitors:<ul>
+<li>a phone on a slow mobile network</li>
+<li>a 32" monitor, dark room</li>
+<li>a screen-reader user</li>
+<li>someone who gets motion sick</li>
+<li>a reader who only knows Romanian</li>
+</ul>
+</li>
+<li><strong>What should change? What must not?</strong></li>
+</ul>
+</section><section class="slide" id="8"><h2>What is Adaptive Web Design?</h2>
+<ul>
+<li>A web page that <strong>adapts</strong> to the visitor: device, network, abilities, preferences, language, context</li>
+<li>One source, many experiences — without a separate site for each</li>
+<li>Goal: <strong>everyone</strong> gets a usable, fast, readable page</li>
+<li>Not a trend: the web was designed for this (HTML is adaptive by default)</li>
+</ul>
+</section><section class="slide" id="9"><h2>Responsive, adaptive, personalised</h2>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Adapts to</th>
+<th align="left">Decided by</th>
+<th align="left">Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Responsive</strong></td>
+<td align="left">viewport</td>
+<td align="left">browser (our CSS)</td>
+<td align="left">fluid grid</td>
+</tr>
+<tr>
+<td align="left"><strong>Adaptive</strong></td>
+<td align="left">device, network, preferences</td>
+<td align="left">browser or server</td>
+<td align="left">dark mode, <code>srcset</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Personalised</strong></td>
+<td align="left">the user</td>
+<td align="left">system (user model)</td>
+<td align="left">recommendations</td>
+</tr>
+</tbody></table>
+</section><section class="slide" id="10"><h2>What we adapt to</h2>
+<div class="compact">
+
+<ul>
+<li><strong>Device and viewport</strong>: size, pixel density, touch or mouse</li>
+<li><strong>Network and performance</strong>: bandwidth, data saver, CPU</li>
+<li><strong>User preferences</strong>: dark mode, reduced motion, contrast, font size</li>
+<li><strong>Abilities</strong>: vision, hearing, motor, cognitive — accessibility</li>
+<li><strong>Language and locale</strong>: scripts, direction, dates, numbers</li>
+<li><strong>Context and behaviour</strong>: place, time, history — personalisation</li>
+</ul>
+</div>
+</section><section class="slide" id="11"><h2>Principles</h2>
+<div class="compact">
+
+<ul>
+<li><strong>Progressive enhancement</strong>: start from content and semantics, add layers</li>
+<li><strong>Content first</strong>, then layout (mobile-first)</li>
+<li><strong>Fluid over fixed</strong>: ranges, not breakpoints for specific devices</li>
+<li>Structure, presentation, behaviour kept <strong>separate</strong></li>
+<li><strong>Graceful degradation</strong>: failure of one layer must not break the page</li>
+<li>Respect the user's settings — <strong>ask the browser, don't guess</strong></li>
+</ul>
+</div>
+</section><section class="slide" id="12"><h2>The browser tells us — we adapt</h2>
+<pre><code class="language-css hljs" data-highlighted="yes"><span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-color-scheme</span>: dark) { <span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--bg</span>: <span class="hljs-number">#111</span>; } }
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-reduced-motion</span>: reduce) { * { <span class="hljs-attribute">animation</span>: none; } }
+<span class="hljs-selector-tag">main</span> { <span class="hljs-attribute">container-type</span>: inline-size; }
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">30em</span>) { <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">display</span>: grid; } }
+</code></pre>
+<ul>
+<li>Preferences, not device sniffing</li>
+</ul>
+</section><section class="slide" id="13"><h2>Toolbox</h2>
+<div class="compact">
+
+<ul>
+<li><strong>HTML</strong>: semantics, <code>&lt;picture&gt;</code>, <code>srcset</code>, <code>loading="lazy"</code></li>
+<li><strong>CSS</strong>: flexbox, grid, container queries, <code>clamp()</code>, custom properties, <code>prefers-*</code></li>
+<li><strong>JavaScript</strong>: <code>matchMedia</code>, feature detection, observers — enhancement only</li>
+<li><strong>Network</strong>: caching, service workers, content negotiation, client hints</li>
+<li><strong>Evaluation</strong>: dev tools, Lighthouse, accessibility checkers, real devices</li>
+</ul>
+</div>
+</section><section class="slide" id="14"><h2 class="shout">The course</h2>
+</section><section class="slide" id="15"><h2>Lectures</h2>
+<div class="to1right to2bottom">
+
+<ol>
+<li><strong>Weeks 1–3</strong> — standards, content first, responsive vs adaptive</li>
+<li><strong>Weeks 4–9</strong> — the site development process: planning, interface, site and page design, typography, graphics, multimedia, evaluation and maintenance</li>
+<li><strong>Weeks 10–14</strong> — optimisation: search engines, speed, web analytics</li>
+</ol>
+<p><span class="small to2bottom">As in the syllabus; accessibility and usability throughout</span></p>
+</div>
+</section><section class="slide" id="16"><h2>Seminars</h2>
+<div class="compact to1right to2bottom">
+
+<ol>
+<li>Usability testing (Steve Krug)</li>
+<li>Card sorting</li>
+<li>Layout, grid, wireframe</li>
+<li>Hosting on the faculty web server</li>
+<li>Recap</li>
+<li>Project defences</li>
+</ol>
+</div>
+</section><section class="slide" id="17"><h2>Assessment</h2>
+<ul>
+<li><p>Evaluation as per Syllabus:</p>
+<ul>
+<li>Research → <strong>20%</strong></li>
+<li>Project →  <strong>80%</strong></li>
+</ul>
+</li>
+<li><p>All tasks will be introduced in the <a href="https://www.cs.ubbcluj.ro/~sanda/resources/AWD/" target="_blank">AWD app</a>.</p>
+</li>
+</ul>
+<!-- DRAFT from 2025:
+| 10% | by default |
+| 10% | Research on a website |
+| 20% | Deploy the final project |
+| 10% | Upload the final project |
+| 20% | Defend the final project |
+| 10% | Voting |
+| 20% | Votes received |
+| 10% | Remarkable |
+-->
+</section><section class="slide" id="18"><h2>References</h2>
+<div class="compact small">
+
+<ul>
+<li>Krug, <em>Don’t Make Me Think</em> (3rd ed., 2013); <em>Rocket Surgery Made Easy</em> (2010)</li>
+<li>Marcotte, <em>Responsive Web Design</em>; Gustafson, <em>Adaptive Web Design</em> — the ideas, not the code</li>
+<li>Lynch &amp; Horton, <a href="https://www.webstyleguide.com/"><em>Web Style Guide</em></a></li>
+<li><a href="https://www.w3.org/standards/">W3C standards</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://developer.mozilla.org/">MDN Web Docs</a> · <a href="https://web.dev/">web.dev</a></li>
+</ul>
+</div>
+
+<p><span class="small">Books: foundations. The web links: the current state.</span></p>
+</section><section class="slide" id="19"><h2>The first assignment available NOW!</h2>
+<p>Log in with your UBB account:
+<strong><a href="https://www.cs.ubbcluj.ro/~sanda/resources/AWD/">cs.ubbcluj.ro/~sanda/resources/AWD</a></strong></p>
+<table>
+<thead>
+<tr>
+<th>when</th>
+<th>counts for the final mark</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>today, during the lecture</td>
+<td><strong>15%</strong></td>
+</tr>
+<tr>
+<td>this week</td>
+<td><strong>10%</strong></td>
+</tr>
+<tr>
+<td>next week</td>
+<td><strong>5%</strong></td>
+</tr>
+<tr>
+<td>later</td>
+<td><strong>0%</strong></td>
+</tr>
+</tbody></table>
+</section>
+    
+
+
+  <script src="./Adaptive Web Design. Lecture 1_files/marked.min.js.download"></script>
+  <script src="./Adaptive Web Design. Lecture 1_files/highlight.min.js.download"></script>
+  
+ <section class="slide" id="end">
+    <div class="place">
+      <h2>Thank you for your attention and participation!<br><br>
+      Questions?</h2>
+  </div>
+  </section>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="-5" aria-valuetext="Slideshow Progress: -5%"></div>
+
+  <!-- <footer class="badge">
+    <a href="http://www.cs.ubbcluj.ro/~sanda/html/feedback/">Leave a feedback</a>
+  </footer> -->
+  <script>
+    // Load the configuration file
+        fetch('config.json')
+            .then(response => response.json())
+            .then(config => {
+                // Set the title and author dynamically
+                document.body.classList.add('lang-' + (config.lang || 'en'));  // ribbon colour: en | ro | de
+                document.getElementById('presentation-title').innerText = config.title;
+                document.getElementById('presentation-author').content = config.author;
+                document.getElementById('title').innerText = config.title;
+                //document.getElementById('author').innerText = config.author;
+
+                const authorElem = document.getElementById('author');
+
+                const link = document.createElement('a');
+                link.href = config.website;
+                link.textContent = config.author;
+
+                authorElem.appendChild(link);
+                authorElem.append(", " + config.author_details);
+                
+                const slideFiles = config.slideFiles;
+                window.slidesReady = makeSlides(config.slideFiles);
+                //window.slidesReady = makeSlides(); // as above
+
+                window.slidesReady.then(() => {
+                let script = document.createElement("script");
+                script.src = "https://www.cs.ubbcluj.ro/~sanda/includes/js/shower.min.js";
+                document.body.appendChild(script);
+                });
+            })
+            .catch(error => console.error('Error loading configuration:', error));
+
+
+    //const slideFiles = config.slideFiles;
+
+    // const slidesContainer = document.getElementById("slides");
+    let target = document.getElementsByTagName("header")[0];
+    let currentSlideNo = 0;
+    //let slides = [];
+
+    // Fetch all slide files at once, then insert them in the order of config.json.
+    // A file that fails to load becomes a red "Missing slide" slide.
+    async function makeSlides(slideFiles) {
+      const texts = await Promise.all(slideFiles.map(file =>
+        fetch(file)
+          .then(res => {
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            return res.text();
+          })
+          .catch(e => {
+            console.error("Error loading", file, e);
+            return '## <span class="attention">Missing slide: ' + file + '</span>';
+          })
+      ));
+
+      for (let text of texts) {
+        const newSlide = document.createElement("section");
+        newSlide.className = "slide";
+        newSlide.innerHTML = marked.parse(text);
+
+        newSlide.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+
+        currentSlideNo++;
+        newSlide.id = currentSlideNo;
+
+        target.after(newSlide);
+        target = newSlide;
+      }
+    }
+ // makeSlides();
+  </script>
+
+
+
+<script src="./Adaptive Web Design. Lecture 1_files/shower.min.js.download"></script><section role="region" aria-live="assertive" aria-relevant="additions" aria-label="Slide Content: Auto-updating" class="region"></section></body></html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 165" width="450" height="165" role="img" aria-labelledby="t d">
+<title id="t">Four navigation patterns on a phone</title>
+<desc id="d">Always visible links in a top bar; priority plus, with the main links visible and a more button; a menu button that opens a list; a bar of icons at the bottom.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1d2733}</style>
+<rect x="10" y="10" width="84" height="130" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="52.0" y="156" font-size="12" text-anchor="middle">always visible</text>
+<rect x="16" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="41" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="66" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="16" y="34" width="72" height="96" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="52.0" y="86.0" font-size="11" text-anchor="middle">content</text>
+<rect x="125" y="10" width="84" height="130" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="167.0" y="156" font-size="12" text-anchor="middle">priority+</text>
+<rect x="131" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="156" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="181" y="16" width="22" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="192.0" y="26.0" font-size="11" text-anchor="middle">more</text>
+<rect x="131" y="34" width="72" height="96" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="167.0" y="86.0" font-size="11" text-anchor="middle">content</text>
+<rect x="240" y="10" width="84" height="130" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="282.0" y="156" font-size="12" text-anchor="middle">menu button</text>
+<rect x="246" y="16" width="72" height="12" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="282.0" y="26.0" font-size="11" text-anchor="middle">☰ menu</text>
+<rect x="246" y="32" width="72" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="282.0" y="45.0" font-size="11" text-anchor="middle">link</text>
+<rect x="246" y="52" width="72" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="282.0" y="65.0" font-size="11" text-anchor="middle">link</text>
+<rect x="246" y="72" width="72" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="282.0" y="85.0" font-size="11" text-anchor="middle">link</text>
+<rect x="246" y="94" width="72" height="40" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="282.0" y="118.0" font-size="11" text-anchor="middle">content</text>
+<rect x="355" y="10" width="84" height="130" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="397.0" y="156" font-size="12" text-anchor="middle">bottom bar</text>
+<rect x="361" y="16" width="72" height="78" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<text x="397.0" y="59.0" font-size="11" text-anchor="middle">content</text>
+<rect x="361" y="100" width="16" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="380" y="100" width="16" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="399" y="100" width="16" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+<rect x="418" y="100" width="16" height="18" rx="2" fill="#cfd8e3" stroke="#4a5a6b" stroke-width="1.2"/>
+</svg>
